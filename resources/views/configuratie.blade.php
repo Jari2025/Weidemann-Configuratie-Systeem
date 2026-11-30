@@ -13,6 +13,21 @@
         body {
             font-family: Arial, sans-serif;
         }
+            [x-cloak] {
+        display: none !important;
+    }
+    @font-face {
+        font-family: 'HelveticaNeueBlack';
+        src: url('{{ asset('fonts/helvetica-neue/HelveticaNeueLTStd-BlkEx-BF6a4c33b80abf0.otf') }}') format('opentype');
+        font-weight: 900;
+        font-style: normal;
+        font-display: swap;
+    }
+
+    .helvetica-black {
+        font-family: 'HelveticaNeueBlack', sans-serif;
+        font-weight: 900;
+    }
     </style>
 </head>
 
@@ -68,7 +83,7 @@
                 Home <i class="fa-solid fa-caret-right"></i> Offerte aanvraag
             </p>
 
-            <h1 class="mt-4 text-3xl font-bold sm:text-4xl lg:text-5xl">
+            <h1 class="mt-4 text-3xl helvetica-black sm:text-3xl lg:text-4xl">
                 Offerte aanvraag
             </h1>
 
@@ -80,9 +95,9 @@
 
     <div class="mx-auto mt-10 max-w-7xl px-4 sm:px-6 lg:px-8">
 
-        <h1 class="text-2xl font-bold font-bold">
+        <h2 class="text-2xl helvetica-black">
             Jouw gegevens
-        </h1>
+        </h2>
 
         <br>
 
@@ -124,11 +139,11 @@
 
         </div>
 
-        <br>
+        <br><br>
 
-        <h1 class="text-2xl font-bold">
+        <h2 class="text-2xl helvetica-black">
             Machine en wensen
-        </h1>
+        </h2>
 
         <br>
 
@@ -159,118 +174,288 @@
 
         <br><br>
 
-        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+        
+<div
+    x-data="{
+        categories: [
+            {
+                id: 'banden',
+                name: 'Banden',
+                image: 'banden/banden.webp',
+                options: ['AS-profiel', 'Grasbanden', 'Industriebanden', 'Luchtbanden']
+            },
+            {
+                id: 'bakken',
+                name: 'Bakken',
+                image: 'bakken/volume-bak-rond.webp',
+                options: ['Volume Bak Rond']
+            },
+            {
+                id: 'schuivers',
+                name: 'Schuivers',
+                image: 'schuivers/voerschuif.webp',
+                options: ['Voerschuif']
+            },
+            {
+                id: 'maaiers',
+                name: 'Maaiers',
+                image: 'maaiers/klepel-maaier.webp',
+                options: ['Klepel Maaier']
+            },
+            {
+                id: 'grijpers',
+                name: 'Grijpers',
+                image: 'grijpers/krokodillenbek-klein.webp',
+                options: ['Krokodillenbek Klein']
+            },
+            {
+                id: 'boren',
+                name: 'Boren',
+                image: 'boren/grondboor.webp',
+                options: ['Grondboor']
+            },
+            {
+                id: 'bezems',
+                name: 'Bezems',
+                image: 'bezems/veegmachine-type-30.webp',
+                options: ['Veegmachine Type 30']
+            },
+            {
+                id: 'borstels',
+                name: 'Borstels',
+                image: null,
+                options: []
+            },
+            {
+                id: 'diverse',
+                name: 'Diverse',
+                image: 'diverse/sneeuwfrees.webp',
+                options: ['Sneeuwfrees']
+            },
+            {
+                id: 'klemmen',
+                name: 'Klemmen',
+                image: 'klemmen/rondebalen-stapelaar.webp',
+                options: ['Rondebalen Stapelaar']
+            },
+            {
+                id: 'strooiers',
+                name: 'Strooiers',
+                image: 'strooiers/instrooier.webp',
+                options: ['Instrooier']
+            },
+            {
+                id: 'vorken',
+                name: 'Vorken',
+                image: 'vorken/palletvork.webp',
+                options: ['Palletvork']
+            }
+        ],
 
-            <div class="border-2 rounded-md p-4 border-gray-300 flex flex-col justify-start items-center text-gray-700">
-                <h2 class="text-xl font-bold mb-3">Banden</h2>
-                <img class="w-40 h-auto" src="../../../images/aanbouwdelen/banden/banden.webp" alt="Banden">
-                <p class="mt-3 text-sm text-gray-500">
-                    Geselecteerde opties:
-                </p>
+        selected: {},
+        editing: [],
+        active: null,
+
+        open(category) {
+            this.active = category;
+            this.editing = [...(this.selected[category.id] || [])];
+        },
+
+        save() {
+            this.selected[this.active.id] = [...this.editing];
+            this.active = null;
+        }
+    }"
+    class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"
+>
+
+    <!-- Categoriekaarten -->
+    <template x-for="category in categories" :key="category.id">
+        <button
+            type="button"
+            @click="open(category)"
+            class="border-2 rounded-md p-4 border-gray-300
+                   flex flex-col items-center text-gray-700
+                   hover:border-[#bf0000] hover:shadow-md
+                   transition text-left w-full"
+        >
+            <h2 class="text-xl font-bold mb-3"
+                x-text="category.name"></h2>
+
+            <div class="h-28 flex items-center justify-center">
+                <template x-if="category.image">
+                    <img
+                        :src="'/images/aanbouwdelen/' + category.image"
+                        :alt="category.name"
+                        class="max-h-28 max-w-full object-contain"
+                    >
+                </template>
+
+                <template x-if="!category.image">
+                    <span class="text-gray-400 text-sm">
+                        Geen afbeelding
+                    </span>
+                </template>
             </div>
 
-            <div class="border-2 rounded-md p-4 border-gray-300 flex flex-col justify-start items-center text-gray-700">
-                <h2 class="text-xl font-bold mb-3">Bakken</h2>
-                <img class="w-40 h-auto" src="../../../images/aanbouwdelen/bakken/volume-bak-rond.webp" alt="Volume Bak Rond">
-                <p class="mt-3 text-sm text-gray-500">
+            <div class="mt-3 w-full">
+                <p class="text-sm text-gray-500 mb-2">
                     Geselecteerde opties:
                 </p>
+
+                <div class="flex flex-wrap gap-1">
+                    <template
+                        x-for="option in (selected[category.id] || [])"
+                        :key="option"
+                    >
+                        <span
+                            class="bg-red-50 text-red-700 px-2 py-1 rounded text-xs"
+                            x-text="option"
+                        ></span>
+                    </template>
+
+                    <span
+                        x-show="!selected[category.id]?.length"
+                        class="text-xs text-gray-400"
+                    >
+                        Nog niets geselecteerd
+                    </span>
+                </div>
+            </div>
+        </button>
+    </template>
+
+    <!-- Pop-up -->
+    <div
+        x-show="active !== null"
+        x-cloak
+        @click.self="active = null"
+        @keydown.escape.window="active = null"
+        class="fixed inset-0 z-[100] bg-black/50
+               flex items-center justify-center p-4"
+    >
+        <div
+            x-show="active !== null"
+            x-transition
+            class="bg-white rounded-lg shadow-xl
+                   w-full max-w-2xl max-h-[85vh]
+                   overflow-y-auto"
+        >
+
+            <div class="flex justify-between items-center
+                        p-5 border-b">
+
+                <h2 class="text-2xl font-bold"
+                    x-text="active?.name + ' kiezen'">
+                </h2>
+
+                <button
+                    type="button"
+                    @click="active = null"
+                    class="text-2xl text-gray-500 hover:text-black"
+                >
+                    &times;
+                </button>
             </div>
 
-            <div class="border-2 rounded-md p-4 border-gray-300 flex flex-col justify-start items-center text-gray-700">
-                <h2 class="text-xl font-bold mb-3">Schuivers</h2>
-                <img class="w-40 h-auto" src="../../../images/aanbouwdelen/schuivers/voerschuif.webp" alt="Voerschuif">
-                <p class="mt-3 text-sm text-gray-500">
-                    Geselecteerde opties:
+            <!-- Opties -->
+            <div class="p-6">
+
+                <p class="text-gray-500 mb-5">
+                    Selecteer de gewenste aanbouwdelen.
                 </p>
+
+                <template x-if="active?.options.length">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+
+                        <template
+                            x-for="option in active.options"
+                            :key="option"
+                        >
+                            <label
+                                class="flex items-center gap-3
+                                       border rounded-md p-4
+                                       cursor-pointer hover:border-[#bf0000]"
+                                :class="editing.includes(option)
+                                    ? 'border-[#bf0000] bg-red-50'
+                                    : 'border-gray-300'"
+                            >
+                                <input
+                                    type="checkbox"
+                                    :value="option"
+                                    x-model="editing"
+                                    class="w-5 h-5 accent-red-700"
+                                >
+
+                                <span x-text="option"
+                                      class="font-medium">
+                                </span>
+                            </label>
+                        </template>
+
+                    </div>
+                </template>
+
+                <template x-if="!active?.options.length">
+                    <p class="text-gray-400">
+                        Er zijn nog geen opties beschikbaar voor deze categorie.
+                    </p>
+                </template>
+
             </div>
 
-            <div class="border-2 rounded-md p-4 border-gray-300 flex flex-col justify-start items-center text-gray-700">
-                <h2 class="text-xl font-bold mb-3">Maaiers</h2>
-                <img class="w-40 h-auto" src="../../../images/aanbouwdelen/maaiers/klepel-maaier.webp" alt="Klepel Maaier">
-                <p class="mt-3 text-sm text-gray-500">
-                    Geselecteerde opties:
-                </p>
-            </div>
+            <!-- Footer -->
+            <div class="flex justify-between items-center
+                        gap-3 p-5 border-t">
 
-            <div class="border-2 rounded-md p-4 border-gray-300 flex flex-col justify-start items-center text-gray-700">
-                <h2 class="text-xl font-bold mb-3">Grijpers</h2>
-                <img class="w-40 h-auto" src="../../../images/aanbouwdelen/grijpers/krokodillenbek-klein.webp" alt="Krokodillenbek Klein">
-                <p class="mt-3 text-sm text-gray-500">
-                    Geselecteerde opties:
-                </p>
-            </div>
+                <button
+                    type="button"
+                    @click="editing = []"
+                    class="text-gray-500 hover:text-red-700"
+                >
+                    Selectie wissen
+                </button>
 
-            <div class="border-2 rounded-md p-4 border-gray-300 flex flex-col justify-start items-center text-gray-700">
-                <h2 class="text-xl font-bold mb-3">Boren</h2>
-                <img class="w-40 h-auto" src="../../../images/aanbouwdelen/boren/grondboor.webp" alt="Grondboor">
-                <p class="mt-3 text-sm text-gray-500">
-                    Geselecteerde opties:
-                </p>
-            </div>
+                <div class="flex gap-2">
 
-            <div class="border-2 rounded-md p-4 border-gray-300 flex flex-col justify-start items-center text-gray-700">
-                <h2 class="text-xl font-bold mb-3">Bezems</h2>
-                <img class="w-40 h-auto" src="../../../images/aanbouwdelen/bezems/veegmachine-type-30.webp" alt="Veegmachine Type 30">
-                <p class="mt-3 text-sm text-gray-500">
-                    Geselecteerde opties:
-                </p>
-            </div>
+                    <button
+                        type="button"
+                        @click="active = null"
+                        class="border rounded-md px-5 py-2"
+                    >
+                        Annuleren
+                    </button>
 
-            <div class="border-2 rounded-md p-4 border-gray-300 flex flex-col justify-start items-center text-gray-700">
-                <h2 class="text-xl font-bold mb-3">Borstels</h2>
-                <img class="w-40 h-auto" src="" alt="">
-                <p class="mt-3 text-sm text-gray-500">
-                    Geselecteerde opties:
-                </p>
-            </div>
+                    <button
+                        type="button"
+                        @click="save()"
+                        class="bg-[#bf0000] hover:bg-red-800
+                               text-white rounded-md px-6 py-2 font-bold"
+                    >
+                        Opslaan
+                    </button>
 
-            <div class="border-2 rounded-md p-4 border-gray-300 flex flex-col justify-start items-center text-gray-700">
-                <h2 class="text-xl font-bold mb-3">Diverse</h2>
-                <img class="w-40 h-auto" src="../../../images/aanbouwdelen/diverse/sneeuwfrees.webp" alt="Sneeuwfrees">
-                <p class="mt-3 text-sm text-gray-500">
-                    Geselecteerde opties:
-                </p>
-            </div>
-
-            <div class="border-2 rounded-md p-4 border-gray-300 flex flex-col justify-start items-center text-gray-700">
-                <h2 class="text-xl font-bold mb-3">Klemmen</h2>
-                <img class="w-40 h-auto" src="../../../images/aanbouwdelen/klemmen/rondebalen-stapelaar.webp" alt="Rondebalen Stapelaar">
-                <p class="mt-3 text-sm text-gray-500">
-                    Geselecteerde opties:
-                </p>
-            </div>
-
-            <div class="border-2 rounded-md p-4 border-gray-300 flex flex-col justify-start items-center text-gray-700">
-                <h2 class="text-xl font-bold mb-3">Strooiers</h2>
-                <img class="w-40 h-auto" src="../../../images/aanbouwdelen/strooiers/instrooier.webp" alt="Instrooier">
-                <p class="mt-3 text-sm text-gray-500">
-                    Geselecteerde opties:
-                </p>
-            </div>
-
-            <div class="border-2 rounded-md p-4 border-gray-300 flex flex-col justify-start items-center text-gray-700">
-                <h2 class="text-xl font-bold mb-3">Vorken</h2>
-                <img class="w-40 h-auto" src="../../../images/aanbouwdelen/vorken/palletvork.webp" alt="Palletvork">
-                <p class="mt-3 text-sm text-gray-500">
-                    Geselecteerde opties:
-                </p>
+                </div>
             </div>
 
         </div>
+    </div>
+
+</div>
+
 
         <br><br>
-        <h1 class="text-2xl font-bold font-bold"> Kleur</h1>
+        <h2 class="text-2xl helvetica-black"> Kleur</h2>
         <label class="text-normal  mb-3">
             Kies een kleur voor uw machine
         </label>
         <input type="color" id="favcolor" name="favcolor" value="#ff0000">
 
-        <br><br>
+        <br><br><br>
 
-        <h1 class="text-2xl font-bold font-bold">
+        <h2 class="text-2xl helvetica-black">
             Overige opties
-        </h1>
+        </h2>
         <p class="text-normal  mb-3">
             Selecteer de overige opties die je graag wilt toevoegen aan je machine.
         </p>
@@ -315,14 +500,14 @@
 
                 <span class="select-none"> Optie 8</span>
             </label>
-        </form><br>
+        </form><br><br> 
 
          <div class="bericht">
-            <h1 class="text-2xl font-bold font-bold">Bericht</h1>
+            <h2 class="text-2xl helvetica-black">Bericht</h2>
             <textarea class="mt-3 h-50 w-full resize-y rounded-lg border border-gray-300 p-3 text-gray-800 outline-none placeholder:text-gray-400 focus:border-gray-400" placeholder="Waarmee kunnen we je helpen?"></textarea>
         </div><br>
         <div class="prijs">
-            <h1 class="text-2xl font-bold font-bold">Totaal prijs: <i class="fa-sharp fa-solid fa-euro-sign"></i>(prijs komt later door de back-end)</h1>
+            <h2 class="text-2xl helvetica-black">Totaal prijs: <i class="fa-sharp fa-solid fa-euro-sign"></i>(prijs komt later door de back-end)</h2>
         </div>
 
     </div>
@@ -332,7 +517,7 @@
     <div class="max-w-5xl mx-auto">
 
         <div class="text-center mb-8">
-            <h2 class="text-3xl font-bold text-gray-900 mb-3">
+            <h2 class="text-3xl helvetica-black text-gray-900 mb-3">
                 Liever direct contact?
             </h2>
 
@@ -367,7 +552,6 @@
 
             </div>
 
-            <!-- E-mail -->
             <div class="bg-white border border-gray-200 rounded-lg p-6 flex items-center gap-5 shadow-sm">
 
                 <div class="bg-red-100 text-[#bf0000] rounded-full w-14 h-14 flex items-center justify-center shrink-0">
@@ -403,7 +587,7 @@
             </div>
 
             <div class="flex flex-col gap-2">
-                <h3 class="font-bold text-red-700">Machines</h3>
+                <h3 class="helvetica-black text-red-700">Machines</h3>
                 <a href="#" class="text-gray-700 hover:text-red-700">Hoftracks</a>
                 <a href="#" class="text-gray-700 hover:text-red-700">Telescoopladers</a>
                 <a href="#" class="text-gray-700 hover:text-red-700">Wielladers</a>
@@ -411,7 +595,7 @@
             </div>
 
             <div class="flex flex-col gap-2">
-                <h3 class="font-bold text-red-700">Oplossingen</h3>
+                <h3 class="helvetica-black text-red-700">Oplossingen</h3>
                 <a href="#" class="text-gray-700 hover:text-red-700">Melkveehouderij</a>
                 <a href="#" class="text-gray-700 hover:text-red-700">Vleesveehouderij</a>
                 <a href="#" class="text-gray-700 hover:text-red-700">Tuinbouw / Kassen</a>
@@ -419,12 +603,12 @@
             </div>
 
             <div class="flex flex-col gap-2">
-                <h3 class="font-bold text-red-700">Over Weidemann</h3>
+                <h3 class="helvetica-black text-red-700">Over Weidemann</h3>
                 <a href="#" class="text-gray-700 hover:text-red-700">Over ons</a>
             </div>
 
             <div class="flex flex-col gap-2">
-                <h3 class="font-bold text-red-700">Service &amp; Support</h3>
+                <h3 class="helvetica-black text-red-700">Service &amp; Support</h3>
                 <a href="#" class="text-gray-700 hover:text-red-700">Service &amp; Support</a>
             </div>
         </div>
@@ -437,7 +621,7 @@
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
 
             <div>
-                <h3 class="text-white font-bold text-lg mb-3">
+                <h3 class="text-white helvetica-black text-lg mb-3">
                     Weidemann Nederland
                 </h3>
 

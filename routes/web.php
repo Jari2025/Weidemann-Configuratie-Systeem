@@ -1,7 +1,7 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\OfferteController;
 
-Route::get('/', function () {
-    return view('configuratie');
-});
+Route::get('/', [OfferteController::class, 'create'])
+    ->name('configuratie');
