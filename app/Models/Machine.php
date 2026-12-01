@@ -51,4 +51,33 @@ class Machine extends Model
             ->whereNull('valid_to')
             ->latestOfMany('valid_from');
     }
+
+    protected static function booted(): void
+    {
+        static::created(function (Machine $machine) {
+            $machine->priceHistories()->create([
+                'price' => $machine->base_price,
+                'valid_from' => now(),
+                'valid_to' => null,
+                'is_manual' => true,
+            ]);
+        });
+
+        static::updated(function (Machine $machine) {
+            if ($machine->wasChanged('base_price')) {
+                $now = now();
+
+                $machine->priceHistories()
+                    ->whereNull('valid_to')
+                    ->update(['valid_to' => $now]);
+
+                $machine->priceHistories()->create([
+                    'price' => $machine->base_price,
+                    'valid_from' => $now,
+                    'valid_to' => null,
+                    'is_manual' => true,
+                ]);
+            }
+        });
+    }
 }
