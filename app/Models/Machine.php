@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 
 class Machine extends Model
 {
@@ -20,10 +21,12 @@ class Machine extends Model
         ];
     }
 
-    public function options()
+    public function options(): BelongsToMany
     {
         return $this->belongsToMany(Option::class, 'machine_option')
-            ->withPivot('is_standard');
+            ->withPivot('is_standard')
+            ->orderByPivot('is_standard', 'asc')
+            ->orderBy('name');
     }
 
     public function extraOptions()
