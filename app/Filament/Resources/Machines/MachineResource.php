@@ -18,7 +18,7 @@ class MachineResource extends Resource
 {
     protected static ?string $model = Machine::class;
 
-    protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleStack;
+    protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedCog6Tooth;
 
     protected static ?string $recordTitleAttribute = 'Machine';
 
