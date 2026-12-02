@@ -26,11 +26,18 @@ class Machine extends Model
             ->withPivot('is_standard');
     }
 
+    public function extraOptions()
+    {
+        return $this->belongsToMany(Option::class, 'machine_option')
+            ->withPivot('is_standard')
+            ->where('options.is_attachment', false);
+    }
+
     public function attachments()
     {
         return $this->belongsToMany(Option::class, 'machine_option')
-            ->where('options.is_attachment', true)
-            ->withPivot('is_standard');
+            ->withPivot('is_standard')
+            ->where('options.is_attachment', true);
     }
 
     public function quotes()

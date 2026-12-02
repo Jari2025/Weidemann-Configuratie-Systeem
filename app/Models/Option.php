@@ -2,10 +2,13 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
 class Option extends Model
 {
+
+use HasFactory;
     protected $fillable = [
         'article_number',
         'is_attachment',
@@ -45,5 +48,34 @@ class Option extends Model
     public function scopeAttachments($query)
     {
         return $query->where('is_attachment', true);
+    }
+
+    protected static function booted(): void
+    {
+        static::created(function (Option $option) {
+            $option->priceHistories()->create([
+                'price' => $option->price,
+                'valid_from' => now(),
+                'valid_to' => null,
+                'is_manual' => true,
+            ]);
+        });
+
+        static::updated(function (Option $option) {
+            if ($option->wasChanged('price')) {
+                $now = now();
+
+                $option->priceHistories()
+                    ->whereNull('valid_to')
+                    ->update(['valid_to' => $now]);
+
+                $option->priceHistories()->create([
+                    'price' => $option->price,
+                    'valid_from' => $now,
+                    'valid_to' => null,
+                    'is_manual' => true,
+                ]);
+            }
+        });
     }
 }
