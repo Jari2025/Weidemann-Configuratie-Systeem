@@ -1,0 +1,284 @@
+{
+    "defaultMachine": "weidemann-1140-basic-line",
+    "machineOptions": [
+        {
+            "value": "weidemann-1140-basic-line",
+            "type": "Hoftracs",
+            "name": "Weidemann 1140 Basic Line",
+            "image": "/images/machines/Hoftracs/Weidemann-1140-Basic-Line.webp"
+        },
+        {
+            "value": "weidemann-1140-special",
+            "type": "Hoftracs",
+            "name": "Weidemann 1140 Special",
+            "image": "/images/machines/Hoftracs/Weidemann-1140-special.webp"
+        },
+        {
+            "value": "weidemann-1160-special",
+            "type": "Hoftracs",
+            "name": "Weidemann 1160 Special",
+            "image": "/images/machines/Hoftracs/Weidemann-1160-special.webp"
+        },
+        {
+            "value": "weidemann-1190-elektrisch",
+            "type": "Hoftracs",
+            "name": "Weidemann 1190 Elektrisch",
+            "image": "/images/machines/Hoftracs/Weidemann-1190-Elektrisch.webp"
+        },
+        {
+            "value": "weidemann-1260lp",
+            "type": "Hoftracs",
+            "name": "Weidemann 1260LP",
+            "image": "/images/machines/Hoftracs/Weidemann-1260LP.webp"
+        },
+        {
+            "value": "weidemann-1280",
+            "type": "Hoftracs",
+            "name": "Weidemann 1280",
+            "image": "/images/machines/Hoftracs/Weidemann-1280.webp"
+        },
+        {
+            "value": "weidemann-1290-elektrisch",
+            "type": "Hoftracs",
+            "name": "Weidemann 1290 Elektrisch",
+            "image": "/images/machines/Hoftracs/Weidemann-1290-Elektrisch.webp"
+        },
+        {
+            "value": "weidemann-1390-deluxe",
+            "type": "Hoftracs",
+            "name": "Weidemann 1390 Deluxe",
+            "image": "/images/machines/Hoftracs/Weidemann-1390-Deluxe.webp"
+        },
+        {
+            "value": "weidemann-1390-elektrisch",
+            "type": "Hoftracs",
+            "name": "Weidemann 1390 Elektrisch",
+            "image": "/images/machines/Hoftracs/Weidemann-1390-ELEKTRISCH.webp"
+        },
+        {
+            "value": "weidemann-2060t",
+            "type": "Telescopladers",
+            "name": "Weidemann 2060T",
+            "image": "/images/machines/Telescoopladers/Weidemann-2060T.webp"
+        },
+        {
+            "value": "weidemann-2090t-nieuw",
+            "type": "Telescopladers",
+            "name": "Weidemann 2090T Nieuw!",
+            "image": "/images/machines/Telescoopladers/Weidemann-2090T-Nieuw.webp"
+        },
+        {
+            "value": "weidemann-3060t",
+            "type": "Telescopladers",
+            "name": "Weidemann 3060T",
+            "image": "/images/machines/Telescoopladers/Weidemann-3060T.webp"
+        },
+        {
+            "value": "weidemann-3090t-nieuw",
+            "type": "Telescopladers",
+            "name": "Weidemann 3090T Nieuw!",
+            "image": "/images/machines/Telescoopladers/Weidemann-3090T-Nieuw.webp"
+        },
+        {
+            "value": "weidemann-4060t",
+            "type": "Telescopladers",
+            "name": "Weidemann 4060T",
+            "image": "/images/machines/Telescoopladers/Weidemann-4060T.webp"
+        },
+        {
+            "value": "weidemann-4080t",
+            "type": "Telescopladers",
+            "name": "Weidemann 4080T",
+            "image": "/images/machines/Telescoopladers/Weidemann-4080T.webp"
+        },
+        {
+            "value": "weidemann-5080t",
+            "type": "Telescopladers",
+            "name": "Weidemann 5080T",
+            "image": "/images/machines/Telescoopladers/Weidemann-5080T.webp"
+        },
+        {
+            "value": "weidemann-9580t",
+            "type": "Telescopladers",
+            "name": "Weidemann 9580T",
+            "image": "/images/machines/Telescoopladers/Weidemann-9580T.webp"
+        },
+        {
+            "value": "weidemann-t4512-elektrisch",
+            "type": "Verreikers",
+            "name": "Weidemann T4512 Elektrisch",
+            "image": "/images/machines/Verreikers/Weidemann-T4512-ELEKTRISCH.webp"
+        },
+        {
+            "value": "weidemann-t4512",
+            "type": "Verreikers",
+            "name": "Weidemann T4512",
+            "image": "/images/machines/Verreikers/Weidemann-T4512.webp"
+        },
+        {
+            "value": "weidemann-t6025-nieuw",
+            "type": "Verreikers",
+            "name": "Weidemann T6025 Nieuw!",
+            "image": "/images/machines/Verreikers/Weidemann-T6025-Nieuw.webp"
+        },
+        {
+            "value": "weidemann-t7035",
+            "type": "Verreikers",
+            "name": "Weidemann T7035",
+            "image": "/images/machines/Verreikers/Weidemann-T7035.webp"
+        },
+        {
+            "value": "weidemann-t7042",
+            "type": "Verreikers",
+            "name": "Weidemann T7042",
+            "image": "/images/machines/Verreikers/Weidemann-T7042.webp"
+        },
+        {
+            "value": "weidemann-t9535",
+            "type": "Verreikers",
+            "name": "Weidemann T9535",
+            "image": "/images/machines/Verreikers/Weidemann-T9535.webp"
+        },
+        {
+            "value": "weidemann-2060",
+            "type": "Wielladers",
+            "name": "Weidemann 2060",
+            "image": "/images/machines/Wielladers/Weidemann-2060.webp"
+        },
+        {
+            "value": "weidemann-2090-nieuw",
+            "type": "Wielladers",
+            "name": "Weidemann 2090 Nieuw!",
+            "image": "/images/machines/Wielladers/Weidemann-2090-Nieuw.webp"
+        },
+        {
+            "value": "weidemann-3060",
+            "type": "Wielladers",
+            "name": "Weidemann 3060",
+            "image": "/images/machines/Wielladers/Weidemann-3060.webp"
+        },
+        {
+            "value": "weidemann-3090-nieuw",
+            "type": "Wielladers",
+            "name": "Weidemann 3090 Nieuw!",
+            "image": "/images/machines/Wielladers/Weidemann-3090-Nieuw.webp"
+        },
+        {
+            "value": "weidemann-4060",
+            "type": "Wielladers",
+            "name": "Weidemann 4060",
+            "image": "/images/machines/Wielladers/Weidemann-4060.webp"
+        },
+        {
+            "value": "weidemann-4080",
+            "type": "Wielladers",
+            "name": "Weidemann 4080",
+            "image": "/images/machines/Wielladers/Weidemann-4080.webp"
+        },
+        {
+            "value": "weidemann-5080",
+            "type": "Wielladers",
+            "name": "Weidemann 5080",
+            "image": "/images/machines/Wielladers/Weidemann-5080.webp"
+        }
+    ],
+    "categories": [
+        {
+            "id": "banden",
+            "name": "Banden",
+            "image": "banden/banden.webp",
+            "options": [
+                "AS-profiel",
+                "Grasbanden",
+                "Industriebanden",
+                "Luchtbanden"
+            ]
+        },
+        {
+            "id": "bakken",
+            "name": "Bakken",
+            "image": "bakken/volume-bak-rond.webp",
+            "options": [
+                "Volume Bak Rond"
+            ]
+        },
+        {
+            "id": "schuivers",
+            "name": "Schuivers",
+            "image": "schuivers/voerschuif.webp",
+            "options": [
+                "Voerschuif"
+            ]
+        },
+        {
+            "id": "maaiers",
+            "name": "Maaiers",
+            "image": "maaiers/klepel-maaier.webp",
+            "options": [
+                "Klepel Maaier"
+            ]
+        },
+        {
+            "id": "grijpers",
+            "name": "Grijpers",
+            "image": "grijpers/krokodillenbek-klein.webp",
+            "options": [
+                "Krokodillenbek Klein"
+            ]
+        },
+        {
+            "id": "boren",
+            "name": "Boren",
+            "image": "boren/grondboor.webp",
+            "options": [
+                "Grondboor"
+            ]
+        },
+        {
+            "id": "bezems",
+            "name": "Bezems",
+            "image": "bezems/veegmachine-type-30.webp",
+            "options": [
+                "Veegmachine Type 30"
+            ]
+        },
+        {
+            "id": "borstels",
+            "name": "Borstels",
+            "image": null,
+            "options": []
+        },
+        {
+            "id": "diverse",
+            "name": "Diverse",
+            "image": "diverse/sneeuwfrees.webp",
+            "options": [
+                "Sneeuwfrees"
+            ]
+        },
+        {
+            "id": "klemmen",
+            "name": "Klemmen",
+            "image": "klemmen/rondebalen-stapelaar.webp",
+            "options": [
+                "Rondebalen Stapelaar"
+            ]
+        },
+        {
+            "id": "strooiers",
+            "name": "Strooiers",
+            "image": "strooiers/instrooier.webp",
+            "options": [
+                "Instrooier"
+            ]
+        },
+        {
+            "id": "vorken",
+            "name": "Vorken",
+            "image": "vorken/palletvork.webp",
+            "options": [
+                "Palletvork"
+            ]
+        }
+    ]
+}

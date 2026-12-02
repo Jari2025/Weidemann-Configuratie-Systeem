@@ -7,3 +7,166 @@
     --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
         'Segoe UI Symbol', 'Noto Color Emoji';
 }
+
+.configuration-page [x-cloak] {
+    display: none !important;
+}
+
+.configuration-page {
+    overflow-anchor: none;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 6rem;
+}
+
+@font-face {
+    font-family: 'HelveticaNeueBlack';
+    src: url('../../public/fonts/helvetica-neue/HelveticaNeueLTStd-BlkEx-BF6a4c33b80abf0.otf') format('opentype');
+    font-weight: 900;
+    font-style: normal;
+    font-display: swap;
+}
+
+.configuration-page h1,
+.configuration-page h2,
+.configuration-page .helvetica-black {
+    font-family: 'HelveticaNeueBlack', sans-serif;
+    font-weight: 900;
+}
+
+.configuration-page :is(a, button, input, select, textarea):focus-visible {
+    outline: 3px solid #bf0000;
+    outline-offset: 3px;
+}
+
+.configuration-page a {
+    transition: color 160ms ease;
+}
+
+.configuration-page button:not(:disabled) {
+    transition-property: color, background-color, border-color, box-shadow, transform;
+    transition-duration: 160ms;
+    transition-timing-function: ease;
+}
+
+.configuration-page button:not(:disabled):active {
+    transform: translateY(0) scale(0.98);
+}
+
+.configuration-page :is(input, select, textarea) {
+    transition: border-color 160ms ease, box-shadow 160ms ease;
+}
+
+.machine-card {
+    animation: machine-card-enter 220ms ease-out both;
+    transition: opacity 220ms ease, transform 220ms ease;
+}
+
+.machine-card.is-removing {
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(-0.4rem) scale(0.99);
+}
+
+.machine-product-image {
+    opacity: 0;
+    transform: scale(0.98);
+    transition: opacity 220ms ease, transform 320ms ease;
+}
+
+.machine-product-image.is-loaded {
+    opacity: 1;
+    transform: scale(1);
+}
+
+.attachment-category-card {
+    transition: border-color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
+}
+
+@media (hover: hover) {
+    .configuration-page button:not(:disabled):hover {
+        transform: translateY(-1px);
+    }
+
+    .attachment-category-card:hover {
+        transform: translateY(-2px);
+    }
+}
+
+.machine-accordion {
+    display: grid;
+    grid-template-rows: 0fr;
+    overflow: hidden;
+    transition:
+        grid-template-rows 280ms cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 180ms ease;
+    opacity: 0;
+}
+
+.machine-accordion.is-open {
+    grid-template-rows: 1fr;
+    opacity: 1;
+}
+
+.machine-accordion__inner {
+    min-height: 0;
+}
+
+.mobile-nav-panel {
+    display: grid;
+    grid-template-rows: 0fr;
+    overflow: hidden;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(-0.5rem);
+    transform-origin: top right;
+    transition:
+        grid-template-rows 220ms cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 180ms ease,
+        transform 220ms ease,
+        visibility 0s linear 220ms;
+    visibility: hidden;
+}
+
+.mobile-nav-panel nav {
+    min-height: 0;
+    overflow: hidden;
+}
+
+.mobile-nav-panel.is-open {
+    grid-template-rows: 1fr;
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(0);
+    transition-delay: 0s;
+    visibility: visible;
+}
+
+@keyframes machine-card-enter {
+    from {
+        opacity: 0;
+        transform: translateY(0.4rem);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto !important;
+    }
+
+    .configuration-page *,
+    .configuration-page *::before,
+    .configuration-page *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+        transition-delay: 0s !important;
+        animation-duration: 0.01ms !important;
+    }
+}

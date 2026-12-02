@@ -8,77 +8,26 @@
     <title>{{ config('app.name', 'Laravel') }}</title>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css">
-
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-        }
-            [x-cloak] {
-        display: none !important;
-    }
-    @font-face {
-        font-family: 'HelveticaNeueBlack';
-        src: url('{{ asset('fonts/helvetica-neue/HelveticaNeueLTStd-BlkEx-BF6a4c33b80abf0.otf') }}') format('opentype');
-        font-weight: 900;
-        font-style: normal;
-        font-display: swap;
-    }
-
-    .helvetica-black {
-        font-family: 'HelveticaNeueBlack', sans-serif;
-        font-weight: 900;
-    }
-    </style>
 </head>
 
-<body class="p-0">
+<body class="configuration-page p-0">
 
     <header class="sticky top-0 z-50 bg-white shadow-md">
         <div class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-4 sm:px-6 lg:px-8">
             <img class="h-auto w-40 sm:w-48 lg:w-60"
-                 src="../../../images/weidemann-logo.png"
+                 src="{{ asset('images/weidemann-logo.png') }}"
                  alt="Weidemann Logo">
 
-            <nav class="hidden lg:block" aria-label="Hoofdnavigatie">
-                <ul class="flex items-center gap-7 list-none">
-                    <li><a href="#" class="text-black no-underline whitespace-nowrap">Machines <i class="fa-solid fa-caret-down"></i></a></li>
-                    <li><a href="#" class="text-black no-underline whitespace-nowrap">Oplossingen <i class="fa-solid fa-caret-down"></i></a></li>
-                    <li><a href="#" class="text-black no-underline whitespace-nowrap">Elektrisch</a></li>
-                    <li><a href="#" class="text-black no-underline whitespace-nowrap">Over ons</a></li>
-                    <li><a href="#" class="text-black no-underline whitespace-nowrap">Service</a></li>
+            <nav aria-label="Account">
+                <ul class="flex items-center list-none">
+                    <li><span class="text-black"><i class="fa-regular fa-user"></i> Account</span></li>
                 </ul>
             </nav>
-
-            <div class="hidden items-center gap-3 md:flex">
-                <button type="button" class="cursor-pointer border border-black p-2.5 rounded-[5px]" aria-label="Zoeken">
-                    <i class="fa-solid fa-magnifying-glass"></i>
-                </button>
-                <a href="#" class="whitespace-nowrap text-white bg-[#bf0000] text-sm lg:text-base px-3 py-3 rounded-[5px] font-black tracking-tight hover:bg-red-800">
-                    Offerte aanvragen
-                    <i class="fa-solid fa-angle-right"></i>
-                </a>
-            </div>
-
-            <details class="relative lg:hidden">
-                <summary class="flex h-11 w-11 cursor-pointer list-none items-center justify-center rounded-md border border-gray-300" aria-label="Menu openen">
-                    <i class="fa-solid fa-bars text-xl"></i>
-                </summary>
-                <nav class="absolute right-0 top-13 w-64 rounded-md border border-gray-200 bg-white p-4 shadow-lg" aria-label="Mobiele navigatie">
-                    <ul class="flex flex-col gap-4 list-none">
-                        <li><a href="#" class="text-black no-underline">Machines</a></li>
-                        <li><a href="#" class="text-black no-underline">Oplossingen</a></li>
-                        <li><a href="#" class="text-black no-underline">Elektrisch</a></li>
-                        <li><a href="#" class="text-black no-underline">Over ons</a></li>
-                        <li><a href="#" class="text-black no-underline">Service</a></li>
-                        <li class="md:hidden"><a href="#" class="inline-block text-white bg-[#bf0000] px-3 py-2 rounded-[5px] font-bold">Offerte aanvragen</a></li>
-                    </ul>
-                </nav>
-            </details>
         </div>
     </header>
 
-    <div class="bg-gray-100 px-4 py-8 sm:px-6 lg:px-8">
-        <div class="mx-auto max-w-7xl">
+   <div class="bg-gray-100 px-4 py-8 sm:px-6 lg:px-8">
+    <div class="mx-auto max-w-[76rem]">
             <p class="text-sm text-gray-400 sm:text-base">
                 Home <i class="fa-solid fa-caret-right"></i> Offerte aanvraag
             </p>
@@ -95,7 +44,7 @@
 
     <div class="mx-auto mt-10 max-w-7xl px-4 sm:px-6 lg:px-8">
 
-        <h2 class="text-2xl helvetica-black">
+        <h2 id="customer-details" class="scroll-mt-24 text-xl helvetica-black">
             Jouw gegevens
         </h2>
 
@@ -104,282 +53,608 @@
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-6">
 
             <div>
-                <p class="text-gray-700 text-base font-normal mb-2">
+                <label for="customer-name" class="text-gray-700 text-base font-normal mb-2 block">
                     Naam
-                </p>
+                </label>
 
-                <input type="text" placeholder="Naam"   class="border border-gray-300 rounded-md text-sm p-2 w-full">
+                <input id="customer-name" type="text" autocomplete="name" placeholder="Naam" class="border border-gray-300 rounded-md text-sm p-2 w-full">
             </div>
 
             <div>
-                <p class="text-gray-700 text-base font-normal mb-2">
+                <label for="customer-company" class="text-gray-700 text-base font-normal mb-2 block">
                     Bedrijfsnaam
                     <span class="text-gray-400">(optioneel)</span>
-                </p>
+                </label>
 
-                <input type="text" placeholder="Bedrijfsnaam" class="border border-gray-300 rounded-md text-sm p-2 w-full">
+                <input id="customer-company" type="text" autocomplete="organization" placeholder="Bedrijfsnaam" class="border border-gray-300 rounded-md text-sm p-2 w-full">
             </div>
 
             <div>
-                <p class="text-gray-700 text-base font-normal mb-2">
+                <label for="customer-email" class="text-gray-700 text-base font-normal mb-2 block">
                     E-mailadres
-                </p>
+                </label>
 
-                <input type="email" placeholder="E-mailadres" class="border border-gray-300 rounded-md text-sm p-2 w-full">
+                <input id="customer-email" type="email" autocomplete="email" placeholder="E-mailadres" class="border border-gray-300 rounded-md text-sm p-2 w-full">
             </div>
 
             <div>
-                <p class="text-gray-700 text-base font-normal mb-2">
+                <label for="customer-phone" class="text-gray-700 text-base font-normal mb-2 block">
                     Telefoonnummer
                     <span class="text-gray-400">(optioneel)</span>
-                </p>
+                </label>
 
-                <input type="tel" placeholder="Telefoonnummer" class="border border-gray-300 rounded-md text-sm p-2 w-full">
+                <input id="customer-phone" type="tel" autocomplete="tel" placeholder="Telefoonnummer" class="border border-gray-300 rounded-md text-sm p-2 w-full">
             </div>
 
-        </div>
-
-        <br><br>
-
-        <h2 class="text-2xl helvetica-black">
-            Machine en wensen
-        </h2>
-
-        <br>
-
-        <div class="grid grid-cols-1 gap-4 lg:grid-cols-2">
-            <div>
-                <p class="text-gray-700 text-base font-normal mb-2">
-                    Machines
-                    <span class="text-gray-400">(optioneel)</span>
-                </p>
-
-                <select class="border border-gray-300 rounded-md p-2 w-full text-sm bg-white">
-                    <option value="weidemann">Weidemann 2060</option>
-                    <option value="wacker">Weidemann 2060T</option>
-                    <option value="giant">Weidemann 2090 Nieuw!</option>
-                </select>
-            </div>
-
-            <div class="flex items-center gap-3 rounded-md border border-gray-300 p-3">
-
-                <img src="../../../images/machines/Wielladers/Weidemann-2060.webp" alt="Weidemann 2060" class="h-20 w-32 max-w-[40%] rounded-md object-contain">
-                    <div>
-                        <h2 class="text-lg text-red-700 font-bold mb-1 uppercase">Hoftracs</h2>
-                        <h2 class="text-xl font-bold">Weidemann 2060</h2>
-                    </div>
-
-            </div>
         </div>
 
         <br><br>
 
         
-<div
-    x-data="{
-        categories: [
-            {
-                id: 'banden',
-                name: 'Banden',
-                image: 'banden/banden.webp',
-                options: ['AS-profiel', 'Grasbanden', 'Industriebanden', 'Luchtbanden']
-            },
-            {
-                id: 'bakken',
-                name: 'Bakken',
-                image: 'bakken/volume-bak-rond.webp',
-                options: ['Volume Bak Rond']
-            },
-            {
-                id: 'schuivers',
-                name: 'Schuivers',
-                image: 'schuivers/voerschuif.webp',
-                options: ['Voerschuif']
-            },
-            {
-                id: 'maaiers',
-                name: 'Maaiers',
-                image: 'maaiers/klepel-maaier.webp',
-                options: ['Klepel Maaier']
-            },
-            {
-                id: 'grijpers',
-                name: 'Grijpers',
-                image: 'grijpers/krokodillenbek-klein.webp',
-                options: ['Krokodillenbek Klein']
-            },
-            {
-                id: 'boren',
-                name: 'Boren',
-                image: 'boren/grondboor.webp',
-                options: ['Grondboor']
-            },
-            {
-                id: 'bezems',
-                name: 'Bezems',
-                image: 'bezems/veegmachine-type-30.webp',
-                options: ['Veegmachine Type 30']
-            },
-            {
-                id: 'borstels',
-                name: 'Borstels',
-                image: null,
-                options: []
-            },
-            {
-                id: 'diverse',
-                name: 'Diverse',
-                image: 'diverse/sneeuwfrees.webp',
-                options: ['Sneeuwfrees']
-            },
-            {
-                id: 'klemmen',
-                name: 'Klemmen',
-                image: 'klemmen/rondebalen-stapelaar.webp',
-                options: ['Rondebalen Stapelaar']
-            },
-            {
-                id: 'strooiers',
-                name: 'Strooiers',
-                image: 'strooiers/instrooier.webp',
-                options: ['Instrooier']
-            },
-            {
-                id: 'vorken',
-                name: 'Vorken',
-                image: 'vorken/palletvork.webp',
-                options: ['Palletvork']
-            }
-        ],
+<h2 id="machine-wishes" class="scroll-mt-24 text-xl helvetica-black mb-5">
+    Machine en wensen
+</h2>
 
-        selected: {},
-        editing: [],
-        active: null,
+<div x-data="machineConfigurator" class="machine-list space-y-4">
 
-        open(category) {
-            this.active = category;
-            this.editing = [...(this.selected[category.id] || [])];
-        },
+    <template x-for="(machine, index) in machines" :key="machine.id">
 
-        save() {
-            this.selected[this.active.id] = [...this.editing];
-            this.active = null;
-        }
-    }"
-    class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"
->
-
-    <!-- Categoriekaarten -->
-    <template x-for="category in categories" :key="category.id">
-        <button
-            type="button"
-            @click="open(category)"
-            class="border-2 rounded-md p-4 border-gray-300
-                   flex flex-col items-center text-gray-700
-                   hover:border-[#bf0000] hover:shadow-md
-                   transition text-left w-full"
+        <div
+            class="machine-card border border-gray-300 rounded-lg bg-white overflow-hidden"
+            :class="{ 'is-removing': machine.removing }"
         >
-            <h2 class="text-xl font-bold mb-3"
-                x-text="category.name"></h2>
 
-            <div class="h-28 flex items-center justify-center">
-                <template x-if="category.image">
-                    <img
-                        :src="'/images/aanbouwdelen/' + category.image"
-                        :alt="category.name"
-                        class="max-h-28 max-w-full object-contain"
+            <div class="flex flex-col xl:flex-row xl:items-center gap-5 p-5">
+
+                <div class="flex items-center gap-4 xl:w-1/4 shrink-0">
+
+                    <div class="w-28 h-24 flex items-center justify-center shrink-0">
+                        <template x-if="machine.image">
+                            <img
+                                :src="machine.image"
+                                :alt="machine.name"
+                                class="machine-product-image max-h-24 max-w-full object-contain"
+                                x-init="$el.complete && $el.classList.add('is-loaded')"
+                                @load="$el.classList.add('is-loaded')"
+                                x-on:error="$el.classList.add('is-loaded')"
+                            >
+                        </template>
+
+                        <template x-if="!machine.image">
+                            <span class="text-xs text-gray-400">
+                                Geen afbeelding
+                            </span>
+                        </template>
+                    </div>
+
+                    <div>
+                        <p class="text-xs font-semibold uppercase tracking-wide text-gray-500">
+                            Machine <span x-text="index + 1"></span>
+                        </p>
+
+                        <p
+                            class="mt-1 text-sm font-bold uppercase text-red-700"
+                            x-text="machine.type"
+                        ></p>
+
+                        <h3
+                            class="text-lg font-bold text-gray-900"
+                            x-text="machine.name"
+                        ></h3>
+                    </div>
+
+                </div>
+
+                <div class="grid flex-1 min-w-0 grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-3">
+
+                    <section class="min-w-0 rounded-lg border border-gray-200 bg-gray-50 p-3">
+                        <h4 class="mb-3 flex items-center gap-2 text-sm font-bold text-gray-800">
+                            <i class="fa-solid fa-puzzle-piece text-[#bf0000]"></i>
+                            Gekozen aanbouwdelen
+                        </h4>
+
+                        <div class="flex flex-col gap-3">
+                            <template
+                                x-for="category in selectedAttachments(machine)"
+                                :key="category.id"
+                            >
+                                <div class="flex flex-wrap items-center gap-2">
+                                    <span
+                                        class="text-xs font-semibold text-gray-600"
+                                        x-text="category.name + ':'"
+                                    ></span>
+
+                                    <template
+                                        x-for="attachment in machine.selected[category.id]"
+                                        :key="attachment"
+                                    >
+                                        <span
+                                            class="rounded-full border border-red-200 bg-white px-2.5 py-1 text-xs font-medium text-red-800"
+                                            x-text="attachment"
+                                        ></span>
+                                    </template>
+                                </div>
+                            </template>
+
+                            <p
+                                x-show="selectedAttachments(machine).length === 0"
+                                class="text-sm text-gray-400"
+                            >
+                                Nog geen aanbouwdelen gekozen
+                            </p>
+                        </div>
+                    </section>
+
+                    <section class="min-w-0 rounded-lg border border-gray-200 bg-gray-50 p-3">
+                        <h4 class="mb-3 flex items-center gap-2 text-sm font-bold text-gray-800">
+                            <i class="fa-solid fa-list-check text-[#bf0000]"></i>
+                            Gekozen opties
+                        </h4>
+
+                        <div class="flex flex-wrap gap-2">
+                            <template
+                                x-for="option in selectedOptions(machine)"
+                                :key="option"
+                            >
+                                <span
+                                    class="rounded-full bg-red-50 px-2.5 py-1 text-xs font-medium text-red-800"
+                                    x-text="option"
+                                ></span>
+                            </template>
+
+                            <p
+                                x-show="selectedOptions(machine).length === 0"
+                                class="text-sm text-gray-400"
+                            >
+                                Nog geen opties gekozen
+                            </p>
+                        </div>
+                    </section>
+
+                    <section class="min-w-0 rounded-lg border border-gray-200 bg-gray-50 p-3">
+                        <h4 class="mb-3 flex items-center gap-2 text-sm font-bold text-gray-800">
+                            <i class="fa-solid fa-palette text-[#bf0000]"></i>
+                            Gekozen kleur
+                        </h4>
+
+                        <div class="flex items-center gap-3">
+                            <span
+                                class="h-8 w-8 shrink-0 rounded-full border border-gray-300 shadow-sm"
+                                :style="'background-color: ' + machine.color"
+                                role="img"
+                                :aria-label="'Geselecteerde kleur ' + machine.color"
+                            ></span>
+
+                            <span
+                                class="font-mono text-sm font-semibold uppercase text-gray-700"
+                                x-text="machine.color"
+                            ></span>
+                        </div>
+                    </section>
+
+                    <section
+                        x-show="machine.note.trim().length > 0"
+                        class="min-w-0 rounded-lg border border-amber-200 bg-amber-50 p-3 sm:col-span-2 xl:col-span-3"
                     >
-                </template>
+                        <h4 class="mb-2 flex items-center gap-2 text-sm font-bold text-gray-800">
+                            <i class="fa-solid fa-note-sticky text-amber-700"></i>
+                            Notitie
+                        </h4>
+                        <p
+                            class="whitespace-pre-wrap break-words text-sm text-gray-700"
+                            x-text="machine.note"
+                        ></p>
+                    </section>
 
-                <template x-if="!category.image">
-                    <span class="text-gray-400 text-sm">
-                        Geen afbeelding
-                    </span>
-                </template>
+                </div>
+
+                <div class="flex items-center gap-2 xl:shrink-0">
+
+                    <button
+                        type="button"
+                        @click="machine.expanded = !machine.expanded"
+                        :aria-expanded="machine.expanded"
+                        :aria-controls="'machine-configuration-' + machine.id"
+                        :data-machine-toggle="machine.id"
+                        class="flex-1 xl:flex-none bg-[#bf0000] hover:bg-red-800 text-white font-bold px-5 py-3 rounded-md transition"
+                    >
+                        <span x-show="!machine.expanded">
+                            Configureren
+                            <i class="fa-solid fa-angle-down ml-2"></i>
+                        </span>
+
+                        <span x-show="machine.expanded">
+                            Inklappen
+                            <i class="fa-solid fa-angle-up ml-2"></i>
+                        </span>
+                    </button>
+
+                    <button
+                        type="button"
+                        x-show="machines.length > 1"
+                        @click="requestMachineRemoval(machine.id, $event)"
+                        :id="'delete-machine-' + machine.id"
+                        class="border border-gray-300 rounded-md p-3 text-gray-500 hover:text-red-700 hover:border-red-700"
+                        :aria-label="'Verwijder ' + machine.name"
+                    >
+                        <i class="fa-solid fa-trash"></i>
+                    </button>
+
+                </div>
+
             </div>
 
-            <div class="mt-3 w-full">
-                <p class="text-sm text-gray-500 mb-2">
-                    Geselecteerde opties:
-                </p>
+            <div
+                :id="'machine-configuration-' + machine.id"
+                class="machine-accordion"
+                :class="{ 'is-open': machine.expanded }"
+                :inert="!machine.expanded"
+                :aria-hidden="!machine.expanded"
+            >
+                <div class="machine-accordion__inner border-t border-gray-200 bg-gray-50 p-5">
 
-                <div class="flex flex-wrap gap-1">
-                    <template
-                        x-for="option in (selected[category.id] || [])"
-                        :key="option"
+                <div class="mb-6">
+
+                    <label
+                        :for="'machine-model-' + machine.id"
+                        class="block text-sm font-semibold text-gray-700 mb-2"
                     >
-                        <span
-                            class="bg-red-50 text-red-700 px-2 py-1 rounded text-xs"
-                            x-text="option"
-                        ></span>
+                        Machine selecteren
+                    </label>
+
+                    <select
+                        :id="'machine-model-' + machine.id"
+                        x-model="machine.model"
+                        @change="updateMachine(machine)"
+                        class="border border-gray-300 rounded-md p-3 w-full bg-white text-sm"
+                    >
+                        <optgroup label="Hoftracs">
+                            <template
+                                x-for="option in machineOptionsForType('Hoftracs')"
+                                :key="option.value"
+                            >
+                                <option
+                                    :value="option.value"
+                                    x-text="option.name"
+                                ></option>
+                            </template>
+                        </optgroup>
+
+                        <optgroup label="Telescopladers">
+                            <template
+                                x-for="option in machineOptionsForType('Telescopladers')"
+                                :key="option.value"
+                            >
+                                <option
+                                    :value="option.value"
+                                    x-text="option.name"
+                                ></option>
+                            </template>
+                        </optgroup>
+
+                        <optgroup label="Verreikers">
+                            <template
+                                x-for="option in machineOptionsForType('Verreikers')"
+                                :key="option.value"
+                            >
+                                <option
+                                    :value="option.value"
+                                    x-text="option.name"
+                                ></option>
+                            </template>
+                        </optgroup>
+
+                        <optgroup label="Wielladers">
+                            <template
+                                x-for="option in machineOptionsForType('Wielladers')"
+                                :key="option.value"
+                            >
+                                <option
+                                    :value="option.value"
+                                    x-text="option.name"
+                                ></option>
+                            </template>
+                        </optgroup>
+                    </select>
+
+                </div>
+
+                <h3 class="text-lg font-bold mb-4">
+                    Aanbouwdelen kiezen
+                </h3>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
+
+                    <template
+                        x-for="category in categories"
+                        :key="category.id"
+                    >
+
+                        <button
+                            type="button"
+                            @click="openCategory(machine, category, $event)"
+                            :id="'category-trigger-' + machine.id + '-' + category.id"
+                            class="attachment-category-card border-2 rounded-md p-4 border-gray-300 flex flex-col items-center text-gray-700 hover:border-[#bf0000] hover:shadow-md transition text-left w-full bg-white"
+                        >
+
+                            <h4
+                                class="text-lg font-bold mb-3"
+                                x-text="category.name"
+                            ></h4>
+
+                            <div class="h-28 flex items-center justify-center">
+
+                                <template x-if="category.image">
+                                    <img
+                                        :src="'/images/aanbouwdelen/' + category.image"
+                                        :alt="category.name"
+                                        class="machine-product-image max-h-28 max-w-full object-contain"
+                                        x-init="$el.complete && $el.classList.add('is-loaded')"
+                                        @load="$el.classList.add('is-loaded')"
+                                        x-on:error="$el.classList.add('is-loaded')"
+                                    >
+                                </template>
+
+                                <template x-if="!category.image">
+                                    <span class="text-gray-400 text-sm">
+                                        Geen afbeelding
+                                    </span>
+                                </template>
+
+                            </div>
+
+                            <div class="mt-3 w-full">
+
+                                <p class="text-sm text-gray-500 mb-2">
+                                    Geselecteerde opties:
+                                </p>
+
+                                <div class="flex flex-wrap gap-1">
+
+                                    <template
+                                        x-for="option in (machine.selected[category.id] || [])"
+                                        :key="option"
+                                    >
+                                        <span
+                                            class="bg-red-50 text-red-700 px-2 py-1 rounded text-xs"
+                                            x-text="option"
+                                        ></span>
+                                    </template>
+
+                                    <span
+                                        x-show="!(machine.selected[category.id] || []).length"
+                                        class="text-xs text-gray-400"
+                                    >
+                                        Nog niets geselecteerd
+                                    </span>
+
+                                </div>
+
+                                </div>
+                            </div>
+
+                        </button>
+
                     </template>
 
-                    <span
-                        x-show="!selected[category.id]?.length"
-                        class="text-xs text-gray-400"
-                    >
-                        Nog niets geselecteerd
-                    </span>
                 </div>
+
+                <div class="mt-8">
+
+                    <h3 class="text-lg font-bold mb-2">
+                        Kleur
+                    </h3>
+
+                    <p class="text-sm text-gray-600 mb-3">
+                        Kies een kleur voor uw machine.
+                    </p>
+
+                    <input
+                        type="color"
+                        x-model="machine.color"
+                        class="w-16 h-12 cursor-pointer border border-gray-300 rounded-md p-1 bg-white"
+                    >
+
+                </div>
+
+                <div class="mt-8">
+
+                    <h3 class="text-lg font-bold mb-2">
+                        Overige opties
+                    </h3>
+
+                    <p class="text-sm text-gray-600 mb-4">
+                        Selecteer de overige opties die je graag wilt toevoegen aan je machine.
+                    </p>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+
+                        <template x-for="number in 8" :key="number">
+
+                            <label class="flex items-center gap-3 bg-[#bf0000] text-white text-base font-bold p-4 rounded-lg cursor-pointer hover:bg-red-800 transition-colors">
+
+                                <input
+                                    type="checkbox"
+                                    :value="'Optie ' + number"
+                                    x-model="machine.extraOptions"
+                                    class="w-5 h-5 cursor-pointer"
+                                >
+
+                                <span>
+                                    Optie <span x-text="number"></span>
+                                </span>
+
+                            </label>
+
+                        </template>
+
+                    </div>
+
+                </div>
+
+                <div class="mt-8">
+                    <label
+                        :for="'machine-note-' + machine.id"
+                        class="mb-2 block text-lg font-bold text-gray-900"
+                    >
+                        Notitie
+                    </label>
+                    <p class="mb-3 text-sm text-gray-600">
+                        Voeg een notitie toe voor deze machine.
+                    </p>
+                    <textarea
+                        :id="'machine-note-' + machine.id"
+                        x-model="machine.note"
+                        rows="3"
+                        placeholder="Bijvoorbeeld: graag levering in de ochtend."
+                        class="w-full resize-none rounded-md border border-gray-300 bg-white p-3 text-sm text-gray-800 placeholder:text-gray-400 focus:border-[#bf0000] focus:outline-none focus:ring-1 focus:ring-[#bf0000]"
+                    ></textarea>
+                </div>
+
+                <div class="mt-6 flex justify-end">
+
+                    <button
+                        type="button"
+                        @click="saveConfiguration(machine)"
+                        class="bg-[#bf0000] text-white font-bold px-6 py-3 rounded-md hover:bg-red-800 transition"
+                    >
+                        Configuratie opslaan
+                        <i class="fa-solid fa-check ml-2"></i>
+                    </button>
+
+                </div>
+
             </div>
-        </button>
+
+        </div>
+
     </template>
 
-    <!-- Pop-up -->
     <div
-        x-show="active !== null"
+        x-show="deleteConfirmationOpen"
         x-cloak
-        @click.self="active = null"
-        @keydown.escape.window="active = null"
-        class="fixed inset-0 z-[100] bg-black/50
-               flex items-center justify-center p-4"
+        x-transition.opacity
+        @click.self="closeMachineDeleteConfirmation()"
+        @keydown.escape.window="closeMachineDeleteConfirmation()"
+        class="fixed inset-0 z-[110] flex items-center justify-center bg-black/50 p-4"
     >
         <div
-            x-show="active !== null"
+            id="delete-machine-dialog"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="delete-machine-title"
+            @keydown.tab="trapDialogFocus($event, 'delete-machine-dialog')"
+            x-show="deleteConfirmationOpen"
             x-transition
-            class="bg-white rounded-lg shadow-xl
-                   w-full max-w-2xl max-h-[85vh]
-                   overflow-y-auto"
+            class="w-full max-w-md rounded-xl bg-white p-6 shadow-xl"
+        >
+            <div class="mb-4 flex items-start gap-3">
+                <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-red-100 text-[#bf0000]">
+                    <i class="fa-solid fa-trash"></i>
+                </span>
+
+                <div>
+                    <h2 id="delete-machine-title" class="text-lg font-bold text-gray-900">
+                        <span x-text="pendingMachineName()"></span> verwijderen?
+                    </h2>
+                    <p class="mt-1 text-sm text-gray-600">
+                        Weet je zeker dat je deze machine wilt verwijderen? Dit kan niet ongedaan worden gemaakt.
+                    </p>
+                </div>
+            </div>
+
+            <div class="mt-6 flex flex-col-reverse gap-3 sm:flex-row sm:justify-end">
+                <button
+                    type="button"
+                    @click="closeMachineDeleteConfirmation()"
+                    id="cancel-machine-removal"
+                    class="rounded-md border border-gray-300 px-4 py-2 font-semibold text-gray-700 hover:bg-gray-50"
+                >
+                    Annuleren
+                </button>
+                <button
+                    type="button"
+                    @click="confirmMachineRemoval()"
+                    class="rounded-md bg-[#bf0000] px-4 py-2 font-semibold text-white hover:bg-red-800"
+                >
+                    Verwijderen
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <button
+        type="button"
+        @click="addMachine()"
+        id="add-machine"
+        class="w-full border-2 border-dashed border-gray-400 hover:border-[#bf0000] hover:text-[#bf0000] rounded-lg p-5 text-gray-600 font-bold transition"
+    >
+        <i class="fa-solid fa-plus mr-2"></i>
+        Machine toevoegen
+    </button>
+
+    <div
+        x-show="activeCategory !== null"
+        x-cloak
+        x-transition.opacity
+        @click.self="closeCategory()"
+        @keydown.escape.window="closeCategory()"
+        class="fixed inset-0 z-[100] bg-black/50 flex items-center justify-center p-4"
+    >
+
+        <div
+            id="category-options-dialog"
+            x-show="activeCategory !== null"
+            x-transition
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="category-dialog-title"
+            @keydown.tab="trapDialogFocus($event, 'category-options-dialog')"
+            class="bg-white rounded-lg shadow-xl w-full max-w-2xl max-h-[85vh] overflow-y-auto"
         >
 
-            <div class="flex justify-between items-center
-                        p-5 border-b">
+            <div class="flex justify-between items-center p-5 border-b">
 
-                <h2 class="text-2xl font-bold"
-                    x-text="active?.name + ' kiezen'">
-                </h2>
+                <h2
+                    id="category-dialog-title"
+                    class="text-xl font-bold"
+                    x-text="activeCategory?.name + ' kiezen'"
+                ></h2>
 
                 <button
                     type="button"
-                    @click="active = null"
-                    class="text-2xl text-gray-500 hover:text-black"
+                    @click="closeCategory()"
+                    id="category-dialog-close"
+                    aria-label="Categorievenster sluiten"
+                    class="flex h-11 w-11 items-center justify-center rounded-full text-2xl text-gray-500 hover:bg-gray-100 hover:text-black"
                 >
                     &times;
                 </button>
+
             </div>
 
-            <!-- Opties -->
             <div class="p-6">
 
                 <p class="text-gray-500 mb-5">
                     Selecteer de gewenste aanbouwdelen.
                 </p>
 
-                <template x-if="active?.options.length">
+                <template x-if="activeCategory?.options.length">
+
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
 
                         <template
-                            x-for="option in active.options"
+                            x-for="option in activeCategory.options"
                             :key="option"
                         >
+
                             <label
-                                class="flex items-center gap-3
-                                       border rounded-md p-4
-                                       cursor-pointer hover:border-[#bf0000]"
+                                class="flex items-center gap-3 border rounded-md p-4 cursor-pointer hover:border-[#bf0000]"
                                 :class="editing.includes(option)
                                     ? 'border-[#bf0000] bg-red-50'
                                     : 'border-gray-300'"
                             >
+
                                 <input
                                     type="checkbox"
                                     :value="option"
@@ -387,26 +662,30 @@
                                     class="w-5 h-5 accent-red-700"
                                 >
 
-                                <span x-text="option"
-                                      class="font-medium">
-                                </span>
+                                <span
+                                    x-text="option"
+                                    class="font-medium"
+                                ></span>
+
                             </label>
+
                         </template>
 
                     </div>
+
                 </template>
 
-                <template x-if="!active?.options.length">
+                <template x-if="!activeCategory?.options.length">
+
                     <p class="text-gray-400">
                         Er zijn nog geen opties beschikbaar voor deze categorie.
                     </p>
+
                 </template>
 
             </div>
 
-            <!-- Footer -->
-            <div class="flex justify-between items-center
-                        gap-3 p-5 border-t">
+            <div class="flex justify-between items-center gap-3 p-5 border-t">
 
                 <button
                     type="button"
@@ -420,7 +699,7 @@
 
                     <button
                         type="button"
-                        @click="active = null"
+                        @click="closeCategory()"
                         class="border rounded-md px-5 py-2"
                     >
                         Annuleren
@@ -428,86 +707,34 @@
 
                     <button
                         type="button"
-                        @click="save()"
-                        class="bg-[#bf0000] hover:bg-red-800
-                               text-white rounded-md px-6 py-2 font-bold"
+                        @click="saveCategory()"
+                        class="bg-[#bf0000] hover:bg-red-800 text-white rounded-md px-6 py-2 font-bold"
                     >
                         Opslaan
                     </button>
 
                 </div>
+
             </div>
 
         </div>
+
     </div>
 
 </div>
 
-
-        <br><br>
-        <h2 class="text-2xl helvetica-black"> Kleur</h2>
-        <label class="text-normal  mb-3">
-            Kies een kleur voor uw machine
-        </label>
-        <input type="color" id="favcolor" name="favcolor" value="#ff0000">
-
-        <br><br><br>
-
-        <h2 class="text-2xl helvetica-black">
-            Overige opties
-        </h2>
-        <p class="text-normal  mb-3">
-            Selecteer de overige opties die je graag wilt toevoegen aan je machine.
-        </p>
-        <form class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4 xl:grid-cols-8">
-            <label class="flex items-center gap-3 bg-[#bf0000] text-white text-base font-bold p-4 rounded-lg cursor-pointer hover:bg-red-800 transition-colors">
-                <input type="checkbox" id="option1" name="option1" value="option1" class="w-5 h-5 accent-white cursor-pointer">
-
-                <span class="select-none"> Optie 1</span>
-            </label>
-            <label class="flex items-center gap-3 bg-[#bf0000] text-white text-base font-bold p-4 rounded-lg cursor-pointer hover:bg-red-800 transition-colors">
-                <input type="checkbox" id="option2" name="option2" value="option2" class="w-5 h-5 accent-white cursor-pointer">
-
-                <span class="select-none"> Optie 2</span>
-            </label>
-            <label class="flex items-center gap-3 bg-[#bf0000] text-white text-base font-bold p-4 rounded-lg cursor-pointer hover:bg-red-800 transition-colors">
-                <input type="checkbox" id="option3" name="option3" value="option3" class="w-5 h-5 accent-white cursor-pointer">
-
-                <span class="select-none"> Optie 3</span>
-            </label>
-            <label class="flex items-center gap-3 bg-[#bf0000] text-white text-base font-bold p-4 rounded-lg cursor-pointer hover:bg-red-800 transition-colors">
-                <input type="checkbox" id="option4" name="option4" value="option4" class="w-5 h-5 accent-white cursor-pointer">
-
-                <span class="select-none"> Optie 4</span>
-            </label>
-            <label class="flex items-center gap-3 bg-[#bf0000] text-white text-base font-bold p-4 rounded-lg cursor-pointer hover:bg-red-800 transition-colors">
-                <input type="checkbox" id="option5" name="option5" value="option5" class="w-5 h-5 accent-white cursor-pointer">
-
-                <span class="select-none"> Optie 5</span>
-            </label>
-            <label class="flex items-center gap-3 bg-[#bf0000] text-white text-base font-bold p-4 rounded-lg cursor-pointer hover:bg-red-800 transition-colors">
-                <input type="checkbox" id="option6" name="option6" value="option6" class="w-5 h-5 accent-white cursor-pointer">
-
-                <span class="select-none"> Optie 6</span>
-            </label>
-            <label class="flex items-center gap-3 bg-[#bf0000] text-white text-base font-bold p-4 rounded-lg cursor-pointer hover:bg-red-800 transition-colors">
-                <input type="checkbox" id="option7" name="option7" value="option7" class="w-5 h-5 accent-white cursor-pointer">
-
-                <span class="select-none"> Optie 7</span>
-            </label>
-            <label class="flex items-center gap-3 bg-[#bf0000] text-white text-base font-bold p-4 rounded-lg cursor-pointer hover:bg-red-800 transition-colors">
-                <input type="checkbox" id="option8" name="option8" value="option8" class="w-5 h-5 accent-white cursor-pointer">
-
-                <span class="select-none"> Optie 8</span>
-            </label>
-        </form><br><br> 
-
+<br>
          <div class="bericht">
-            <h2 class="text-2xl helvetica-black">Bericht</h2>
-            <textarea class="mt-3 h-50 w-full resize-y rounded-lg border border-gray-300 p-3 text-gray-800 outline-none placeholder:text-gray-400 focus:border-gray-400" placeholder="Waarmee kunnen we je helpen?"></textarea>
+            <h2 class="text-xl helvetica-black">Bericht</h2>
+             <label for="request-message" class="sr-only">Bericht</label>
+             <textarea id="request-message" class="mt-3 h-50 w-full resize-none rounded-lg border border-gray-300 p-3 text-gray-800 outline-none placeholder:text-gray-400 focus:border-gray-400" placeholder="Waarmee kunnen we je helpen?"></textarea>
         </div><br>
         <div class="prijs">
-            <h2 class="text-2xl helvetica-black">Totaal prijs: <i class="fa-sharp fa-solid fa-euro-sign"></i>(prijs komt later door de back-end)</h2>
+            <h2 class="text-xl helvetica-black">Totaal prijs: <i class="fa-sharp fa-solid fa-euro-sign"></i>(prijs komt later door de back-end)</h2>
+        </div><br>
+        <div class="offerte-aanvragen">
+            <button type="button" class="items-center bg-[#bf0000] text-white text-base font-bold p-3 rounded-lg cursor-pointer hover:bg-red-800 transition-colors">Offerte aanvragen</button>
+            <button type="button" class="items-center border-2 border-color-[#bf0000] bg-gray-100 text-[#bf0000] text-base font-bold p-3 rounded-lg cursor-pointer hover:bg-gray-200 transition-colors">Opslaan op mijn account</button>
         </div>
 
     </div>
@@ -528,7 +755,6 @@
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
 
-            <!-- Telefoon -->
             <div class="bg-white border border-gray-200 rounded-lg p-6 flex items-center gap-5 shadow-sm">
 
                 <div class="bg-red-100 text-[#bf0000] rounded-full w-14 h-14 flex items-center justify-center shrink-0">
@@ -580,39 +806,39 @@
     </div>
 
 </section>
-    <footer class="mt-10 border-t border-gray-300 px-4 py-8 sm:px-6 lg:px-8">
-        <div class="mx-auto grid max-w-7xl grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-5">
+    {{-- <footer class="mt-10 border-t border-gray-300 px-4 py-8 sm:px-6 lg:px-8">
+        <div class="mx-auto grid max-w-7xl grid-cols-1 items-start gap-8 sm:grid-cols-2 lg:grid-cols-[1.55fr_repeat(4,minmax(0,1fr))]">
             <div class="sm:col-span-2 lg:col-span-1">
-                <img class="w-40" src="../../../images/weidemann-logo.png" alt="Weidemann Logo">
+                <img class="block w-70" src="{{ asset('images/weidemann-logo.png') }}" alt="Weidemann Logo">
             </div>
 
-            <div class="flex flex-col gap-2">
-                <h3 class="helvetica-black text-red-700">Machines</h3>
-                <a href="#" class="text-gray-700 hover:text-red-700">Hoftracks</a>
-                <a href="#" class="text-gray-700 hover:text-red-700">Telescoopladers</a>
-                <a href="#" class="text-gray-700 hover:text-red-700">Wielladers</a>
-                <a href="#" class="text-gray-700 hover:text-red-700">Verreikers</a>
+            <div class="flex flex-col gap-4">
+                <h3 class="helvetica-black text-sm uppercase text-red-700">Machines</h3>
+                <a href="https://weidemann.nl/machines/hoftracs" class="text-sm text-gray-700 hover:text-red-700">Hoftracs</a>
+                <a href="https://weidemann.nl/machines/telescooplader" class="text-sm text-gray-700 hover:text-red-700">Telescoopladers</a>
+                <a href="https://weidemann.nl/machines/wielladers" class="text-sm text-gray-700 hover:text-red-700">Wielladers</a>
+                <a href="https://weidemann.nl/machines/verreikers" class="text-sm text-gray-700 hover:text-red-700">Verreikers</a>
             </div>
 
-            <div class="flex flex-col gap-2">
-                <h3 class="helvetica-black text-red-700">Oplossingen</h3>
-                <a href="#" class="text-gray-700 hover:text-red-700">Melkveehouderij</a>
-                <a href="#" class="text-gray-700 hover:text-red-700">Vleesveehouderij</a>
-                <a href="#" class="text-gray-700 hover:text-red-700">Tuinbouw / Kassen</a>
-                <a href="#" class="text-gray-700 hover:text-red-700">Grondverzet en erf</a>
+            <div class="flex flex-col gap-4">
+                <h3 class="helvetica-black text-sm uppercase text-red-700">Oplossingen</h3>
+                <a href="https://weidemann.nl/oplossingen/melkveehouderij" class="text-sm text-gray-700 hover:text-red-700">Melkveehouderij</a>
+                <a href="https://weidemann.nl/oplossingen/vleesveehouderij" class="text-sm text-gray-700 hover:text-red-700">Vleesveehouderij</a>
+                <a href="https://weidemann.nl/oplossingen/tuinbouw" class="text-sm text-gray-700 hover:text-red-700">Tuinbouw / Kassen</a>
+                <a href="https://weidemann.nl/oplossingen/industrie" class="text-sm text-gray-700 hover:text-red-700">Grondverzet en erf</a>
             </div>
 
-            <div class="flex flex-col gap-2">
-                <h3 class="helvetica-black text-red-700">Over Weidemann</h3>
-                <a href="#" class="text-gray-700 hover:text-red-700">Over ons</a>
+            <div class="flex flex-col gap-4">
+                <h3 class="helvetica-black text-sm uppercase text-red-700">Over Weidemann</h3>
+                <a href="https://weidemann.nl/over-ons" class="text-sm text-gray-700 hover:text-red-700">Over Ons</a>
             </div>
 
-            <div class="flex flex-col gap-2">
-                <h3 class="helvetica-black text-red-700">Service &amp; Support</h3>
-                <a href="#" class="text-gray-700 hover:text-red-700">Service &amp; Support</a>
+            <div class="flex flex-col gap-4">
+                <h3 class="helvetica-black text-sm uppercase text-red-700">Service &amp; Support</h3>
+                <a href="https://weidemann.nl/service-en-support" class="text-sm text-gray-700 hover:text-red-700">Service en support</a>
             </div>
         </div>
-    </footer>
+    </footer> --}}
 
 <div class="bg-stone-900 text-gray-300 px-8 py-8">
 
