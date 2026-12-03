@@ -44,7 +44,7 @@
 
     <div class="mx-auto mt-10 max-w-7xl px-4 sm:px-6 lg:px-8">
 
-        <h2 id="customer-details" class="scroll-mt-24 text-xl helvetica-black">
+        {{-- <h2 id="customer-details" class="scroll-mt-24 text-xl helvetica-black">
             Jouw gegevens
         </h2>
 
@@ -88,8 +88,7 @@
 
         </div>
 
-        <br><br>
-
+        <br><br> --}}
         
 <h2 id="machine-wishes" class="scroll-mt-24 text-xl helvetica-black mb-5">
     Machine en wensen
@@ -506,7 +505,7 @@
                         :id="'machine-note-' + machine.id"
                         x-model="machine.note"
                         rows="3"
-                        placeholder="Bijvoorbeeld: graag levering in de ochtend."
+                        placeholder="Ik zou dit graag zo willen..."
                         class="w-full resize-none rounded-md border border-gray-300 bg-white p-3 text-sm text-gray-800 placeholder:text-gray-400 focus:border-[#bf0000] focus:outline-none focus:ring-1 focus:ring-[#bf0000]"
                     ></textarea>
                 </div>
