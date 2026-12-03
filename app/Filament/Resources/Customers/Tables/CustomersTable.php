@@ -15,11 +15,6 @@ class CustomersTable
     {
         return $table
             ->columns([
-                TextColumn::make('user.name')
-                    ->label('User Account')
-                    ->searchable()
-                    ->sortable()
-                    ->placeholder('-'),
                 TextColumn::make('name')
                     ->searchable()
                     ->sortable(),
