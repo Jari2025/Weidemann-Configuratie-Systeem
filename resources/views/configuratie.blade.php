@@ -36,9 +36,6 @@
                 Offerte aanvraag
             </h1>
 
-            <p class="mt-4 max-w-3xl text-gray-500">
-                Vul het formulier in en we nemen zo snel mogelijk contact met je op over je offerteaanvraag.
-            </p>
         </div>
     </div>
 
