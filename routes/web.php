@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\OfferteController;
 
 Route::get('/', function () {
     return view('auth.login');
@@ -18,3 +19,5 @@ Route::middleware('auth')->group(function () {
 });
 
 require __DIR__.'/auth.php';
+Route::get('/', [OfferteController::class, 'create'])
+    ->name('configuratie');

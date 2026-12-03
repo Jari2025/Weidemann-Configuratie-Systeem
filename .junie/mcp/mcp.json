@@ -1,0 +1,11 @@
+{
+    "mcpServers": {
+        "laravel-boost": {
+            "command": "/Users/jariheij/Library/Application Support/Herd/bin/php85",
+            "args": [
+                "/Applications/XAMPP/xamppfiles/htdocs/Weidemann-Configuratie-Systeem/Untitled/artisan",
+                "boost:mcp"
+            ]
+        }
+    }
+}
