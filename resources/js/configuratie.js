@@ -18,7 +18,8 @@ function createMachine(id) {
         expanded: true,
         removing: false,
         selected: {},
-        color: '#ff0000',
+        cabFrameColor: '#ff0000',
+        bodyColor: '#ff0000',
         note: '',
         extraOptions: [],
     };
@@ -85,19 +86,15 @@ export default function registerMachineConfigurator(Alpine) {
         },
 
         saveConfiguration(machine) {
-            const customerDetails = document.getElementById('customer-details');
-
-            if (!customerDetails) {
-                throw new Error('Customer details heading was not found.');
+            if (window.scrollY <= 0) {
+                machine.expanded = false;
+                return;
             }
 
             document.addEventListener('scrollend', () => {
                 machine.expanded = false;
             }, { once: true });
-            customerDetails.scrollIntoView({
-                behavior: 'smooth',
-                block: 'start',
-            });
+            window.scrollTo({ top: 0, behavior: 'smooth' });
         },
 
         removeMachine(id) {

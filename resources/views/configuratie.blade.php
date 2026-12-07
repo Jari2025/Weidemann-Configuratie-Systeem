@@ -210,21 +210,41 @@
                     <section class="min-w-0 rounded-lg border border-gray-200 bg-gray-50 p-3">
                         <h4 class="mb-3 flex items-center gap-2 text-sm font-bold text-gray-800">
                             <i class="fa-solid fa-palette text-[#bf0000]"></i>
-                            Gekozen kleur
+                            Gekozen kleuren
                         </h4>
 
-                        <div class="flex items-center gap-3">
-                            <span
-                                class="h-8 w-8 shrink-0 rounded-full border border-gray-300 shadow-sm"
-                                :style="'background-color: ' + machine.color"
-                                role="img"
-                                :aria-label="'Geselecteerde kleur ' + machine.color"
-                            ></span>
+                        <div class="flex flex-col gap-2">
+                            <div class="min-w-0 rounded-md border border-gray-200 bg-white p-2">
+                                <span class="mb-1 block text-xs font-medium text-gray-600">Bestuurderscabine</span>
+                                <div class="flex items-center gap-2">
+                                    <span
+                                        class="h-6 w-6 shrink-0 rounded-full border border-gray-300 shadow-sm"
+                                        :style="'background-color: ' + machine.cabFrameColor"
+                                        role="img"
+                                        :aria-label="'Bestuurderscabineframe ' + machine.cabFrameColor"
+                                    ></span>
+                                    <span
+                                        class="font-mono text-sm font-semibold uppercase text-gray-700"
+                                        x-text="machine.cabFrameColor"
+                                    ></span>
+                                </div>
+                            </div>
 
-                            <span
-                                class="font-mono text-sm font-semibold uppercase text-gray-700"
-                                x-text="machine.color"
-                            ></span>
+                            <div class="min-w-0 rounded-md border border-gray-200 bg-white p-2">
+                                <span class="mb-1 block text-xs font-medium text-gray-600">Chassis</span>
+                                <div class="flex items-center gap-2">
+                                    <span
+                                        class="h-6 w-6 shrink-0 rounded-full border border-gray-300 shadow-sm"
+                                        :style="'background-color: ' + machine.bodyColor"
+                                        role="img"
+                                        :aria-label="'Chassis, body en buitenkant ' + machine.bodyColor"
+                                    ></span>
+                                    <span
+                                        class="font-mono text-sm font-semibold uppercase text-gray-700"
+                                        x-text="machine.bodyColor"
+                                    ></span>
+                                </div>
+                            </div>
                         </div>
                     </section>
 
@@ -438,18 +458,32 @@
                 <div class="mt-8">
 
                     <h3 class="text-lg font-bold mb-2">
-                        Kleur
+                        Kleuren
                     </h3>
 
                     <p class="text-sm text-gray-600 mb-3">
-                        Kies een kleur voor uw machine.
+                        Kies apart de kleuren voor het bestuurderscabineframe en de buitenkant van uw machine.
                     </p>
 
-                    <input
-                        type="color"
-                        x-model="machine.color"
-                        class="w-16 h-12 cursor-pointer border border-gray-300 rounded-md p-1 bg-white"
-                    >
+                    <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                        <label class="flex flex-col gap-2 text-sm font-semibold text-gray-700">
+                            Bestuurderscabineframe
+                            <input
+                                type="color"
+                                x-model="machine.cabFrameColor"
+                                class="h-12 w-16 cursor-pointer rounded-md border border-gray-300 bg-white p-1"
+                            >
+                        </label>
+
+                        <label class="flex flex-col gap-2 text-sm font-semibold text-gray-700">
+                            Chassis/body/buitenkant
+                            <input
+                                type="color"
+                                x-model="machine.bodyColor"
+                                class="h-12 w-16 cursor-pointer rounded-md border border-gray-300 bg-white p-1"
+                            >
+                        </label>
+                    </div>
 
                 </div>
 
