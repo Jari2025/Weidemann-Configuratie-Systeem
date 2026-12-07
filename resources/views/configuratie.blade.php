@@ -18,10 +18,15 @@
                  src="{{ asset('images/weidemann-logo.png') }}"
                  alt="Weidemann Logo">
 
+            <div class="hidden space-x-8 sm:-my-px sm:ms-10 sm:flex">
+                <x-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard')">
+                    {{ __('Dashboard') }}
+                </x-nav-link>
+            </div>
             <nav aria-label="Account">
                 <ul class="flex items-center list-none">
                     <li><span class="text-black"><i class="fa-regular fa-user"></i> Account</span></li>
-                </ul>
+                </ul> 
             </nav>
         </div>
     </header>

@@ -19,5 +19,6 @@ Route::middleware('auth')->group(function () {
 });
 
 require __DIR__.'/auth.php';
-Route::get('/', [OfferteController::class, 'create'])
+Route::get('/configuration', [OfferteController::class, 'create'])
+    ->middleware(['auth', 'verified'])
     ->name('configuratie');
