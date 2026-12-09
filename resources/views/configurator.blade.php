@@ -25,11 +25,11 @@
                             <span>{{ Auth::user()->name }}</span>
                             <i class="fa-solid fa-chevron-down text-xs"></i>
                         </button>
-            
+
                         <div x-show="open" x-transition style="display: none;"
                             class="absolute right-0 mt-2 w-44 rounded-md bg-white py-1 shadow-lg ring-1 ring-black/5 z-50">
-                            
-        
+
+
                             <form method="POST" action="{{ route('logout') }}">
                                 @csrf
                                 <button type="submit"
@@ -41,7 +41,6 @@
                     </li>
                 </ul>
             </nav>
-            
         </div>
     </header>
 
@@ -59,6 +58,56 @@
     </div>
 
     <div class="mx-auto mt-10 max-w-7xl px-4 sm:px-6 lg:px-8">
+
+        {{-- <h2 id="customer-details" class="scroll-mt-24 text-xl helvetica-black">
+            Jouw gegevens
+        </h2>
+
+        <br>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-6">
+
+            <div>
+                <label for="customer-name" class="text-gray-700 text-base font-normal mb-2 block">
+                    Naam
+                </label>
+
+                <input id="customer-name" type="text" autocomplete="name" placeholder="Naam"
+                    class="border border-gray-300 rounded-md text-sm p-2 w-full">
+            </div>
+
+            <div>
+                <label for="customer-company" class="text-gray-700 text-base font-normal mb-2 block">
+                    Bedrijfsnaam
+                    <span class="text-gray-400">(optioneel)</span>
+                </label>
+
+                <input id="customer-company" type="text" autocomplete="organization" placeholder="Bedrijfsnaam"
+                    class="border border-gray-300 rounded-md text-sm p-2 w-full">
+            </div>
+
+            <div>
+                <label for="customer-email" class="text-gray-700 text-base font-normal mb-2 block">
+                    E-mailadres
+                </label>
+
+                <input id="customer-email" type="email" autocomplete="email" placeholder="E-mailadres"
+                    class="border border-gray-300 rounded-md text-sm p-2 w-full">
+            </div>
+
+            <div>
+                <label for="customer-phone" class="text-gray-700 text-base font-normal mb-2 block">
+                    Telefoonnummer
+                    <span class="text-gray-400">(optioneel)</span>
+                </label>
+
+                <input id="customer-phone" type="tel" autocomplete="tel" placeholder="Telefoonnummer"
+                    class="border border-gray-300 rounded-md text-sm p-2 w-full">
+            </div>
+
+        </div>
+
+        <br><br> --}}
 
         <h2 id="machine-wishes" class="scroll-mt-24 text-xl helvetica-black mb-5">
             Machine en wensen
@@ -154,16 +203,32 @@
                             <section class="min-w-0 rounded-lg border border-gray-200 bg-gray-50 p-3">
                                 <h4 class="mb-3 flex items-center gap-2 text-sm font-bold text-gray-800">
                                     <i class="fa-solid fa-palette text-[#bf0000]"></i>
-                                    Gekozen kleur
+                                    Gekozen kleuren
                                 </h4>
 
-                                <div class="flex items-center gap-3">
-                                    <span class="h-8 w-8 shrink-0 rounded-full border border-gray-300 shadow-sm"
-                                        :style="'background-color: ' + machine.color" role="img"
-                                        :aria-label="'Geselecteerde kleur ' + machine.color"></span>
+                                <div class="flex flex-col gap-2">
+                                    <div class="min-w-0 rounded-md border border-gray-200 bg-white p-2">
+                                        <span
+                                            class="mb-1 block text-xs font-medium text-gray-600">Bestuurderscabine</span>
+                                        <div class="flex items-center gap-2">
+                                            <span class="h-6 w-6 shrink-0 rounded-full border border-gray-300 shadow-sm"
+                                                :style="'background-color: ' + machine.cabFrameColor" role="img"
+                                                :aria-label="'Bestuurderscabineframe ' + machine.cabFrameColor"></span>
+                                            <span class="font-mono text-sm font-semibold uppercase text-gray-700"
+                                                x-text="machine.cabFrameColor"></span>
+                                        </div>
+                                    </div>
 
-                                    <span class="font-mono text-sm font-semibold uppercase text-gray-700"
-                                        x-text="machine.color"></span>
+                                    <div class="min-w-0 rounded-md border border-gray-200 bg-white p-2">
+                                        <span class="mb-1 block text-xs font-medium text-gray-600">Chassis</span>
+                                        <div class="flex items-center gap-2">
+                                            <span class="h-6 w-6 shrink-0 rounded-full border border-gray-300 shadow-sm"
+                                                :style="'background-color: ' + machine.bodyColor" role="img"
+                                                :aria-label="'Chassis, body en buitenkant ' + machine.bodyColor"></span>
+                                            <span class="font-mono text-sm font-semibold uppercase text-gray-700"
+                                                x-text="machine.bodyColor"></span>
+                                        </div>
+                                    </div>
                                 </div>
                             </section>
 
@@ -319,15 +384,26 @@
         <div class="mt-8">
 
             <h3 class="text-lg font-bold mb-2">
-                Kleur
+                Kleuren
             </h3>
 
             <p class="text-sm text-gray-600 mb-3">
-                Kies een kleur voor uw machine.
+                Kies apart de kleuren voor het bestuurderscabineframe en de buitenkant van uw machine.
             </p>
 
-            <input type="color" x-model="machine.color"
-                class="w-16 h-12 cursor-pointer border border-gray-300 rounded-md p-1 bg-white">
+            <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                <label class="flex flex-col gap-2 text-sm font-semibold text-gray-700">
+                    Bestuurderscabineframe
+                    <input type="color" x-model="machine.cabFrameColor"
+                        class="h-12 w-16 cursor-pointer rounded-md border border-gray-300 bg-white p-1">
+                </label>
+
+                <label class="flex flex-col gap-2 text-sm font-semibold text-gray-700">
+                    Chassis/body/buitenkant
+                    <input type="color" x-model="machine.bodyColor"
+                        class="h-12 w-16 cursor-pointer rounded-md border border-gray-300 bg-white p-1">
+                </label>
+            </div>
 
         </div>
 
@@ -610,7 +686,49 @@
         </div>
 
     </section>
+    {{-- <footer class="mt-10 border-t border-gray-300 px-4 py-8 sm:px-6 lg:px-8">
+        <div
+            class="mx-auto grid max-w-7xl grid-cols-1 items-start gap-8 sm:grid-cols-2 lg:grid-cols-[1.55fr_repeat(4,minmax(0,1fr))]">
+            <div class="sm:col-span-2 lg:col-span-1">
+                <img class="block w-70" src="{{ asset('images/weidemann-logo.png') }}" alt="Weidemann Logo">
+            </div>
 
+            <div class="flex flex-col gap-4">
+                <h3 class="helvetica-black text-sm uppercase text-red-700">Machines</h3>
+                <a href="https://weidemann.nl/machines/hoftracs"
+                    class="text-sm text-gray-700 hover:text-red-700">Hoftracs</a>
+                <a href="https://weidemann.nl/machines/telescooplader"
+                    class="text-sm text-gray-700 hover:text-red-700">Telescoopladers</a>
+                <a href="https://weidemann.nl/machines/wielladers"
+                    class="text-sm text-gray-700 hover:text-red-700">Wielladers</a>
+                <a href="https://weidemann.nl/machines/verreikers"
+                    class="text-sm text-gray-700 hover:text-red-700">Verreikers</a>
+            </div>
+
+            <div class="flex flex-col gap-4">
+                <h3 class="helvetica-black text-sm uppercase text-red-700">Oplossingen</h3>
+                <a href="https://weidemann.nl/oplossingen/melkveehouderij"
+                    class="text-sm text-gray-700 hover:text-red-700">Melkveehouderij</a>
+                <a href="https://weidemann.nl/oplossingen/vleesveehouderij"
+                    class="text-sm text-gray-700 hover:text-red-700">Vleesveehouderij</a>
+                <a href="https://weidemann.nl/oplossingen/tuinbouw"
+                    class="text-sm text-gray-700 hover:text-red-700">Tuinbouw / Kassen</a>
+                <a href="https://weidemann.nl/oplossingen/industrie"
+                    class="text-sm text-gray-700 hover:text-red-700">Grondverzet en erf</a>
+            </div>
+
+            <div class="flex flex-col gap-4">
+                <h3 class="helvetica-black text-sm uppercase text-red-700">Over Weidemann</h3>
+                <a href="https://weidemann.nl/over-ons" class="text-sm text-gray-700 hover:text-red-700">Over Ons</a>
+            </div>
+
+            <div class="flex flex-col gap-4">
+                <h3 class="helvetica-black text-sm uppercase text-red-700">Service &amp; Support</h3>
+                <a href="https://weidemann.nl/service-en-support"
+                    class="text-sm text-gray-700 hover:text-red-700">Service en support</a>
+            </div>
+        </div>
+    </footer> --}}
 
     <div class="bg-stone-900 text-gray-300 px-8 py-8">
 
