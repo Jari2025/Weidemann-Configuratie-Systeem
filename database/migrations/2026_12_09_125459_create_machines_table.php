@@ -11,10 +11,8 @@ return new class extends Migration {
             $table->id();
             $table->string('article_number')->unique();
             $table->string('model_name');
-            $table->decimal('base_price', 12, 2);
+            $table->decimal('base_price', 10, 2);
             $table->string('image_path')->nullable();
-            $table->string('color')->nullable();
-            $table->timestamps();
         });
     }
 

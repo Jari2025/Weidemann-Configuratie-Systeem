@@ -9,9 +9,9 @@ return new class extends Migration {
     {
         Schema::create('quotes', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('user_id')->constrained('users')->cascadeOnDelete();
-            $table->decimal('total_price', 12, 2);
-            $table->string('status')->default('draft');
+            $table->foreignId('customer_id')->constrained('users');
+            $table->decimal('total_price', 10, 2);
+            $table->string('status');
             $table->timestamp('created_at')->useCurrent();
         });
     }

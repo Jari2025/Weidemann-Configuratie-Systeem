@@ -4,16 +4,17 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
-use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Quote extends Model
 {
-    public const UPDATED_AT = null;
+    const UPDATED_AT = null;
 
     protected $fillable = [
-        'user_id',
+        'customer_id',
         'total_price',
         'status',
+        'created_at',
     ];
 
     protected function casts(): array
@@ -24,20 +25,13 @@ class Quote extends Model
         ];
     }
 
-    public function user(): BelongsTo
+    public function customer(): BelongsTo
     {
-        return $this->belongsTo(User::class);
+        return $this->belongsTo(User::class, 'customer_id');
     }
 
-    public function machines(): BelongsToMany
+    public function quoteMachines(): HasMany
     {
-        return $this->belongsToMany(Machine::class, 'quote_machine')
-            ->withPivot(['unit_price', 'quantity']);
-    }
-
-    public function options(): BelongsToMany
-    {
-        return $this->belongsToMany(Option::class, 'quote_option')
-            ->withPivot(['unit_price', 'quantity']);
+        return $this->hasMany(QuoteMachine::class);
     }
 }

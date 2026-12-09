@@ -7,17 +7,16 @@ use Illuminate\Support\Facades\Schema;
 return new class extends Migration {
     public function up(): void
     {
-        Schema::create('quote_option', function (Blueprint $table) {
+        Schema::create('option_rules', function (Blueprint $table) {
+            $table->id();
             $table->foreignId('option_id')->constrained('options')->cascadeOnDelete();
-            $table->foreignId('quote_id')->constrained('quotes')->cascadeOnDelete();
-            $table->decimal('unit_price', 12, 2);
-            $table->integer('quantity')->default(1);
-            $table->primary(['option_id', 'quote_id']);
+            $table->foreignId('target_option_id')->constrained('options')->cascadeOnDelete();
+            $table->enum('rule_type', ['excludes', 'requires']);
         });
     }
 
     public function down(): void
     {
-        Schema::dropIfExists('quote_option');
+        Schema::dropIfExists('option_rules');
     }
 };

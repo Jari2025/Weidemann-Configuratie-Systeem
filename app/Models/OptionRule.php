@@ -7,21 +7,17 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class OptionRule extends Model
 {
+    public $timestamps = false;
+
     protected $fillable = [
-        'machine_id',
-        'trigger_option_id',
+        'option_id',
         'target_option_id',
         'rule_type',
     ];
 
-    public function machine(): BelongsTo
+    public function option(): BelongsTo
     {
-        return $this->belongsTo(Machine::class);
-    }
-
-    public function triggerOption(): BelongsTo
-    {
-        return $this->belongsTo(Option::class, 'trigger_option_id');
+        return $this->belongsTo(Option::class, 'option_id');
     }
 
     public function targetOption(): BelongsTo

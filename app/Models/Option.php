@@ -9,12 +9,15 @@ use Illuminate\Database\Eloquent\Relations\MorphMany;
 
 class Option extends Model
 {
+    public $timestamps = false;
+
     protected $fillable = [
         'article_number',
-        'is_attachment',
         'category',
+        'is_attachment',
         'name',
         'price',
+        'group',
         'image_path',
     ];
 
@@ -29,15 +32,15 @@ class Option extends Model
     public function machines(): BelongsToMany
     {
         return $this->belongsToMany(Machine::class, 'machine_option')
-            ->withPivot(['is_standard', 'price']);
+            ->withPivot('is_standard');
     }
 
-    public function triggerRules(): HasMany
+    public function rules(): HasMany
     {
-        return $this->hasMany(OptionRule::class, 'trigger_option_id');
+        return $this->hasMany(OptionRule::class, 'option_id');
     }
 
-    public function targetRules(): HasMany
+    public function targetedByRules(): HasMany
     {
         return $this->hasMany(OptionRule::class, 'target_option_id');
     }
@@ -46,10 +49,7 @@ class Option extends Model
     {
         return $this->morphMany(PriceHistory::class, 'priceable');
     }
-
-    public function quotes(): BelongsToMany
-    {
-        return $this->belongsToMany(Quote::class, 'quote_option')
-            ->withPivot(['unit_price', 'quantity']);
-    }
 }
+```[cite: 1]
+
+3. adima (`QuoteMachine` ve `OptionRule`) gecelim mi?

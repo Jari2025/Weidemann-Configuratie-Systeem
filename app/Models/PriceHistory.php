@@ -7,8 +7,6 @@ use Illuminate\Database\Eloquent\Relations\MorphTo;
 
 class PriceHistory extends Model
 {
-    public $timestamps = false;
-
     protected $fillable = [
         'priceable_type',
         'priceable_id',
@@ -33,3 +31,6 @@ class PriceHistory extends Model
         return $this->morphTo();
     }
 }
+```[cite: 1]
+
+Modeller tamamlandi. Controller, request, service veya seeder yazalim mi?

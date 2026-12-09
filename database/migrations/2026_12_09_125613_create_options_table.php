@@ -10,12 +10,12 @@ return new class extends Migration {
         Schema::create('options', function (Blueprint $table) {
             $table->id();
             $table->string('article_number')->unique();
-            $table->boolean('is_attachment')->default(false);
             $table->string('category')->nullable();
+            $table->boolean('is_attachment');
             $table->string('name');
-            $table->decimal('price', 12, 2);
+            $table->decimal('price', 10, 2);
+            $table->string('group')->nullable();
             $table->string('image_path')->nullable();
-            $table->timestamps();
         });
     }
 

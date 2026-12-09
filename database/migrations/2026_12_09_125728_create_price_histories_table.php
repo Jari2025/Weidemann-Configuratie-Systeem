@@ -10,10 +10,11 @@ return new class extends Migration {
         Schema::create('price_histories', function (Blueprint $table) {
             $table->id();
             $table->morphs('priceable');
-            $table->decimal('price', 12, 2);
-            $table->dateTime('valid_from');
-            $table->dateTime('valid_to')->nullable();
+            $table->decimal('price', 10, 2);
+            $table->timestamp('valid_from')->useCurrent();
+            $table->timestamp('valid_to')->nullable();
             $table->boolean('is_manual')->default(false);
+            $table->timestamps();
         });
     }
 
