@@ -8,6 +8,24 @@ if (!defaultMachine) {
     throw new Error(`Unknown default machine: ${configuratieData.defaultMachine}`);
 }
 
+const extraOptionCategories = [
+    'Basis / algemene uitrusting',
+    'Bestuurdersplaats / cabine',
+    'Verlichting',
+    'Toelating voor het wegverkeer',
+    'Aandrijving / assen',
+    'Banden',
+    'Laadinrichting / snelwisselsysteem',
+    'Hydrauliek',
+    'Hydrauliek vooraan',
+    'Hydrauliek achteraan',
+    'Elektriciteit',
+    'Veiligheidsopties',
+    'Lakwerk',
+    'Overige zaken',
+    'Trekhaken / aanhangwagenkoppelingen',
+];
+
 function createMachine(id) {
     return {
         id,
@@ -18,10 +36,10 @@ function createMachine(id) {
         expanded: true,
         removing: false,
         selected: {},
-        cabFrameColor: '#ff0000',
-        bodyColor: '#ff0000',
+        cabFrameColor: '#2D3131',
+        bodyColor: '#CD2632',
         note: '',
-        extraOptions: [],
+        extraOptions: Array(extraOptionCategories.length).fill(''),
     };
 }
 
@@ -30,6 +48,7 @@ export default function registerMachineConfigurator(Alpine) {
         nextMachineId: 2,
         machines: [createMachine(1)],
         machineOptions: configuratieData.machineOptions,
+        extraOptionCategories,
         categories: configuratieData.categories,
         activeMachineId: null,
         activeCategory: null,
@@ -171,7 +190,7 @@ export default function registerMachineConfigurator(Alpine) {
         },
 
         selectedOptions(machine) {
-            return machine.extraOptions;
+            return machine.extraOptions.filter(option => option !== '');
         },
 
         selectedAttachments(machine) {

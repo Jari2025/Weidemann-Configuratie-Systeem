@@ -13,7 +13,8 @@
 
     <header class="sticky top-0 z-50 bg-white shadow-md">
         <div class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-4 sm:px-6 lg:px-8">
-            <img class="h-auto w-40 sm:w-48 lg:w-60" src="{{ asset('images/weidemann-logo.png') }}"
+            <img class="h-auto w-40 sm:w-48 lg:w-60" width="240"
+                src="{{ asset('images/weidemann-logo.png') }}"
                 alt="Weidemann Logo">
 
             <nav aria-label="Account" class="relative" x-data="{ open: false }">
@@ -220,7 +221,7 @@
                                     </div>
 
                                     <div class="min-w-0 rounded-md border border-gray-200 bg-white p-2">
-                                        <span class="mb-1 block text-xs font-medium text-gray-600">Chassis</span>
+                                        <span class="mb-1 block text-xs font-medium text-gray-600">Chassis / body</span>
                                         <div class="flex items-center gap-2">
                                             <span class="h-6 w-6 shrink-0 rounded-full border border-gray-300 shadow-sm"
                                                 :style="'background-color: ' + machine.bodyColor" role="img"
@@ -388,18 +389,18 @@
             </h3>
 
             <p class="text-sm text-gray-600 mb-3">
-                Kies apart de kleuren voor het bestuurderscabineframe en de buitenkant van uw machine.
+                Kies apart de kleuren voor het bestuurderscabine en de buitenkant van uw machine.
             </p>
 
             <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <label class="flex flex-col gap-2 text-sm font-semibold text-gray-700">
-                    Bestuurderscabineframe
+                    Bestuurderscabine
                     <input type="color" x-model="machine.cabFrameColor"
                         class="h-12 w-16 cursor-pointer rounded-md border border-gray-300 bg-white p-1">
                 </label>
 
                 <label class="flex flex-col gap-2 text-sm font-semibold text-gray-700">
-                    Chassis/body/buitenkant
+                    Chassis / body
                     <input type="color" x-model="machine.bodyColor"
                         class="h-12 w-16 cursor-pointer rounded-md border border-gray-300 bg-white p-1">
                 </label>
@@ -407,36 +408,30 @@
 
         </div>
 
-        <div class="mt-8">
-
-            <h3 class="text-lg font-bold mb-2">
-                Overige opties
-            </h3>
-
-            <p class="text-sm text-gray-600 mb-4">
-                Selecteer de overige opties die je graag wilt toevoegen aan je machine.
-            </p>
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-
-                <template x-for="number in 8" :key="number">
-
-                    <label
-                        class="flex items-center gap-3 bg-[#bf0000] text-white text-base font-bold p-4 rounded-lg cursor-pointer hover:bg-red-800 transition-colors">
-
-                        <input type="checkbox" :value="'Optie ' + number" x-model="machine.extraOptions"
-                            class="w-5 h-5 cursor-pointer">
-
-                        <span>
-                            Optie <span x-text="number"></span>
-                        </span>
-
-                    </label>
-
-                </template>
-
+        <div class="mt-8 space-y-4">
+            <div>
+                <h3 class="text-lg font-bold text-gray-900">
+                    Overige opties
+                </h3>
+                <p class="mt-1 text-sm text-gray-600">
+                    De keuzemogelijkheden worden later vanuit de database geladen.
+                </p>
             </div>
 
+            <div class="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3">
+                <template x-for="(category, index) in extraOptionCategories" :key="category">
+                    <div>
+                        <label :for="'machine-extra-option-' + machine.id + '-' + index"
+                            class="mb-2 block text-sm font-semibold text-gray-700"
+                            x-text="(index + 1) + '. ' + category"></label>
+                        <select :id="'machine-extra-option-' + machine.id + '-' + index"
+                            x-model="machine.extraOptions[index]"
+                            class="w-full rounded-md border border-gray-300 bg-white px-4 py-3 text-sm text-gray-800 transition-colors hover:border-gray-400 focus:border-[#bf0000] focus:outline-none focus:ring-1 focus:ring-[#bf0000]">
+                            <option value="">Selecteer een optie</option>
+                        </select>
+                    </div>
+                </template>
+            </div>
         </div>
 
         <div class="mt-8">
