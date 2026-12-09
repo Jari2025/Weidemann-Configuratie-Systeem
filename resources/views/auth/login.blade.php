@@ -15,7 +15,7 @@
 
         <!-- Password -->
         <div class="mt-4">
-            <x-input-label for="password" :value="__('Password')" />
+            <x-input-label for="password" :value="__('Wachtwoord')" />
 
             <x-text-input id="password" class="block mt-1 w-full" type="password" name="password" required
                 autocomplete="current-password" />
@@ -28,7 +28,7 @@
             <label for="remember_me" class="inline-flex items-center">
                 <input id="remember_me" type="checkbox"
                     class="rounded border-gray-300 text-indigo-600 shadow-sm focus:ring-indigo-500" name="remember">
-                <span class="ms-2 text-sm text-gray-600">{{ __('Remember me') }}</span>
+                <span class="ms-2 text-sm text-gray-600">{{ __('Onthoud mij') }}</span>
             </label>
         </div>
 
@@ -43,14 +43,14 @@
                 <p class="underline text-sm text-gray-600 hover:text-gray-900 rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
 
                     <a href="{{ route('register') }}" class="underline font-medium text-gray-500 hover:text-gray-900">
-                        {{ __("Don't have an account?") }}
-                        {{ __('Register') }}
+                        {{ __("Heb jij geen account?") }}
+                        {{ __('Registreer hier') }}
                     </a>
                 </p>
             @endif
 
             <x-primary-button class="ms-3">
-                {{ __('Log in') }}
+                {{ __('Inloggen') }}
             </x-primary-button>
         </div>
     </form>

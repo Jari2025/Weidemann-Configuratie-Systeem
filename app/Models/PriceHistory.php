@@ -3,9 +3,12 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\MorphTo;
 
 class PriceHistory extends Model
 {
+    public $timestamps = false;
+
     protected $fillable = [
         'priceable_type',
         'priceable_id',
@@ -25,7 +28,7 @@ class PriceHistory extends Model
         ];
     }
 
-    public function priceable()
+    public function priceable(): MorphTo
     {
         return $this->morphTo();
     }

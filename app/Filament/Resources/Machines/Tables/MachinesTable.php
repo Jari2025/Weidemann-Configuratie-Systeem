@@ -3,10 +3,8 @@
 namespace App\Filament\Resources\Machines\Tables;
 
 use Filament\Actions\BulkActionGroup;
-use Filament\Actions\DeleteAction;
 use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
-use Filament\Actions\ViewAction;
 use Filament\Tables\Columns\ImageColumn;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
@@ -17,22 +15,30 @@ class MachinesTable
     {
         return $table
             ->columns([
-                ImageColumn::make('image_path')
-                    ->label('Image'),
                 TextColumn::make('article_number')
-                    ->searchable()
-                    ->sortable(),
+                    ->searchable(),
                 TextColumn::make('model_name')
-                    ->searchable()
-                    ->sortable(),
+                    ->searchable(),
                 TextColumn::make('base_price')
-                    ->money('EUR')
+                    ->money()
                     ->sortable(),
+                ImageColumn::make('image_path'),
+                TextColumn::make('color')
+                    ->searchable(),
+                TextColumn::make('created_at')
+                    ->dateTime()
+                    ->sortable()
+                    ->toggleable(isToggledHiddenByDefault: true),
+                TextColumn::make('updated_at')
+                    ->dateTime()
+                    ->sortable()
+                    ->toggleable(isToggledHiddenByDefault: true),
+            ])
+            ->filters([
+                //
             ])
             ->recordActions([
-                ViewAction::make(),
                 EditAction::make(),
-                DeleteAction::make(),
             ])
             ->toolbarActions([
                 BulkActionGroup::make([

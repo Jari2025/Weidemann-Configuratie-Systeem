@@ -3,7 +3,6 @@
 namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
-use App\Models\Customer;
 use App\Models\User;
 use Illuminate\Auth\Events\Registered;
 use Illuminate\Http\RedirectResponse;
@@ -31,29 +30,19 @@ class RegisteredUserController extends Controller
             'password' => ['required', 'confirmed', Rules\Password::defaults()],
         ]);
 
-        $user = DB::transaction(function () use ($request) {
-            $user = User::create([
-                'name' => $request->name,
-                'email' => $request->email,
-                'password' => Hash::make($request->password),
-                'role' => 'customer',
-            ]);
-
-            Customer::create([
-                'user_id' => $user->id,
-                'name' => $request->name,
-                'company_name' => $request->company_name,
-                'email' => $request->email,
-                'phone_number' => $request->phone_number,
-            ]);
-
-            return $user;
-        });
+        $user = User::create([
+            'name' => $request->name,
+            'email' => $request->email,
+            'password' => Hash::make($request->password),
+            'company_name' => $request->company_name,
+            'phone_number' => $request->phone_number,
+            'role' => 'user',
+        ]);
 
         event(new Registered($user));
 
         Auth::login($user);
 
-        return redirect(route('dashboard', absolute: false));
+        return redirect()->route('configurator');
     }
 }

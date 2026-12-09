@@ -18,7 +18,7 @@ class MachineResource extends Resource
 {
     protected static ?string $model = Machine::class;
 
-    protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedCog6Tooth;
+    protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleStack;
 
     protected static ?string $recordTitleAttribute = 'Machine';
 
@@ -35,7 +35,7 @@ class MachineResource extends Resource
     public static function getRelations(): array
     {
         return [
-            RelationManagers\PriceHistoriesRelationManager::class,
+            //
         ];
     }
 
@@ -44,7 +44,6 @@ class MachineResource extends Resource
         return [
             'index' => ListMachines::route('/'),
             'create' => CreateMachine::route('/create'),
-            'view' => Pages\ViewMachine::route('/{record}'),
             'edit' => EditMachine::route('/{record}/edit'),
         ];
     }

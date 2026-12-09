@@ -2,13 +2,13 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\MorphMany;
 
 class Option extends Model
 {
-
-use HasFactory;
     protected $fillable = [
         'article_number',
         'is_attachment',
@@ -26,56 +26,30 @@ use HasFactory;
         ];
     }
 
-    public function machines()
+    public function machines(): BelongsToMany
     {
         return $this->belongsToMany(Machine::class, 'machine_option')
-            ->withPivot('is_standard');
+            ->withPivot(['is_standard', 'price']);
     }
 
-    public function quotes()
+    public function triggerRules(): HasMany
+    {
+        return $this->hasMany(OptionRule::class, 'trigger_option_id');
+    }
+
+    public function targetRules(): HasMany
+    {
+        return $this->hasMany(OptionRule::class, 'target_option_id');
+    }
+
+    public function priceHistories(): MorphMany
+    {
+        return $this->morphMany(PriceHistory::class, 'priceable');
+    }
+
+    public function quotes(): BelongsToMany
     {
         return $this->belongsToMany(Quote::class, 'quote_option')
-            ->withPivot('unit_price');
-    }
-
-    public function priceHistories()
-    {
-        return $this->morphMany(PriceHistory::class, 'priceable')
-            ->orderByDesc('valid_from')
-            ->orderByDesc('id');
-    }
-
-    public function scopeAttachments($query)
-    {
-        return $query->where('is_attachment', true);
-    }
-
-    protected static function booted(): void
-    {
-        static::created(function (Option $option) {
-            $option->priceHistories()->create([
-                'price' => $option->price,
-                'valid_from' => now(),
-                'valid_to' => null,
-                'is_manual' => true,
-            ]);
-        });
-
-        static::updated(function (Option $option) {
-            if ($option->wasChanged('price')) {
-                $now = now();
-
-                $option->priceHistories()
-                    ->whereNull('valid_to')
-                    ->update(['valid_to' => $now]);
-
-                $option->priceHistories()->create([
-                    'price' => $option->price,
-                    'valid_from' => $now,
-                    'valid_to' => null,
-                    'is_manual' => true,
-                ]);
-            }
-        });
+            ->withPivot(['unit_price', 'quantity']);
     }
 }

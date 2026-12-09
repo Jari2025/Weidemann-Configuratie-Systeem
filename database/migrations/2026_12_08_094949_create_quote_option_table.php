@@ -4,24 +4,18 @@ use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
-return new class extends Migration
-{
-    /**
-     * Run the migrations.
-     */
+return new class extends Migration {
     public function up(): void
     {
         Schema::create('quote_option', function (Blueprint $table) {
-            $table->foreignId('quote_id')->constrained('quotes')->cascadeOnDelete();
             $table->foreignId('option_id')->constrained('options')->cascadeOnDelete();
-            $table->decimal('unit_price', 10, 2);
-            $table->primary(['quote_id', 'option_id']);
+            $table->foreignId('quote_id')->constrained('quotes')->cascadeOnDelete();
+            $table->decimal('unit_price', 12, 2);
+            $table->integer('quantity')->default(1);
+            $table->primary(['option_id', 'quote_id']);
         });
     }
 
-    /**
-     * Reverse the migrations.
-     */
     public function down(): void
     {
         Schema::dropIfExists('quote_option');

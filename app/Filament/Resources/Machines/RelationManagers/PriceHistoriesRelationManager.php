@@ -1,40 +1,42 @@
 <?php
 
-namespace App\Filament\Resources\Machines\RelationManagers;
+namespace App\Filament\Resources\MachineResource\RelationManagers;
 
-use App\Filament\Resources\Machines\Pages\ViewMachine;
 use Filament\Resources\RelationManagers\RelationManager;
-use Filament\Tables\Columns\IconColumn;
-use Filament\Tables\Columns\TextColumn;
+use Filament\Tables;
 use Filament\Tables\Table;
-use Illuminate\Database\Eloquent\Model;
 
 class PriceHistoriesRelationManager extends RelationManager
 {
     protected static string $relationship = 'priceHistories';
 
-    public static function canViewForRecord(Model $ownerRecord, string $pageClass): bool
-    {
-        return $pageClass === ViewMachine::class;
-    }
+    protected static ?string $title = 'Price History';
 
     public function table(Table $table): Table
     {
         return $table
+            ->recordTitleAttribute('price')
             ->columns([
-                TextColumn::make('price')
+                Tables\Columns\TextColumn::make('price')
+                    ->label('Price')
                     ->money('EUR')
                     ->sortable(),
-                TextColumn::make('valid_from')
-                    ->dateTime()
+                Tables\Columns\TextColumn::make('valid_from')
+                    ->label('Valid From')
+                    ->dateTime('Y-m-d H:i')
                     ->sortable(),
-                TextColumn::make('valid_to')
-                    ->dateTime()
+                Tables\Columns\TextColumn::make('valid_to')
+                    ->label('Valid To')
+                    ->dateTime('Y-m-d H:i')
                     ->placeholder('Current')
                     ->sortable(),
-                IconColumn::make('is_manual')
+                Tables\Columns\IconColumn::make('is_manual')
+                    ->label('Manual')
                     ->boolean(),
             ])
-            ->defaultSort('valid_from', 'desc');
+            ->defaultSort('valid_from', 'desc')
+            ->headerActions([])
+            ->actions([])
+            ->bulkActions([]);
     }
 }

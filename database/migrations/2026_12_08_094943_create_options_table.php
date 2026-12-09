@@ -4,11 +4,7 @@ use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
-return new class extends Migration
-{
-    /**
-     * Run the migrations.
-     */
+return new class extends Migration {
     public function up(): void
     {
         Schema::create('options', function (Blueprint $table) {
@@ -17,15 +13,12 @@ return new class extends Migration
             $table->boolean('is_attachment')->default(false);
             $table->string('category')->nullable();
             $table->string('name');
-            $table->decimal('price', 10, 2);
+            $table->decimal('price', 12, 2);
             $table->string('image_path')->nullable();
             $table->timestamps();
         });
     }
 
-    /**
-     * Reverse the migrations.
-     */
     public function down(): void
     {
         Schema::dropIfExists('options');
