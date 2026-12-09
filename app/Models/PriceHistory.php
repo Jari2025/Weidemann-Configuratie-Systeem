@@ -31,6 +31,3 @@ class PriceHistory extends Model
         return $this->morphTo();
     }
 }
-```[cite: 1]
-
-Modeller tamamlandi. Controller, request, service veya seeder yazalim mi?

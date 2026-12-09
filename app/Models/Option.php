@@ -50,6 +50,3 @@ class Option extends Model
         return $this->morphMany(PriceHistory::class, 'priceable');
     }
 }
-```[cite: 1]
-
-3. adima (`QuoteMachine` ve `OptionRule`) gecelim mi?
