@@ -184,17 +184,6 @@
     ],
     "categories": [
         {
-            "id": "banden",
-            "name": "Banden",
-            "image": "banden/banden.webp",
-            "options": [
-                "AS-profiel",
-                "Grasbanden",
-                "Industriebanden",
-                "Luchtbanden"
-            ]
-        },
-        {
             "id": "bakken",
             "name": "Bakken",
             "image": "bakken/volume-bak-rond.webp",
