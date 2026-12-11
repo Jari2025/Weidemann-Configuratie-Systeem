@@ -8,22 +8,26 @@ if (!defaultMachine) {
     throw new Error(`Unknown default machine: ${configuratieData.defaultMachine}`);
 }
 
+/**
+ * Categorieën voor "Overige opties". Per categorie kunnen meerdere opties gekozen worden;
+ * de opties worden later vanuit de database gevuld.
+ */
 const extraOptionCategories = [
-    'Basis / algemene uitrusting',
-    'Bestuurdersplaats / cabine',
-    'Verlichting',
-    'Toelating voor het wegverkeer',
-    'Aandrijving / assen',
-    'Banden',
-    'Laadinrichting / snelwisselsysteem',
-    'Hydrauliek',
-    'Hydrauliek vooraan',
-    'Hydrauliek achteraan',
-    'Elektriciteit',
-    'Veiligheidsopties',
-    'Lakwerk',
-    'Overige zaken',
-    'Trekhaken / aanhangwagenkoppelingen',
+    { name: 'Algemeen', options: ['Testoptie Algemeen'] },
+    { name: 'Cabine', options: ['Testoptie Cabine'] },
+    { name: 'Verlichting', options: ['Testoptie Verlichting'] },
+    { name: 'Wegtoelating', options: ['Testoptie Wegtoelating'] },
+    { name: 'Aandrijving', options: ['Testoptie Aandrijving'] },
+    { name: 'Banden', options: ['Testoptie Banden'] },
+    { name: 'Laadvoorziening', options: ['Testoptie Laadvoorziening'] },
+    { name: 'Hydrauliek', options: ['Testoptie Hydrauliek'] },
+    { name: 'Hydrauliek voor', options: ['Testoptie Hydrauliek voor'] },
+    { name: 'Hydrauliek achter', options: ['Testoptie Hydrauliek achter'] },
+    { name: 'Elektrisch', options: ['Testoptie Elektrisch'] },
+    { name: 'Veiligheid', options: ['Testoptie Veiligheid'] },
+    { name: 'Lak', options: ['Testoptie Lak'] },
+    { name: 'Overig', options: ['Testoptie Overig'] },
+    { name: 'Trekhaken', options: ['Testoptie Trekhaken'] },
 ];
 
 function createMachine(id) {
@@ -39,7 +43,7 @@ function createMachine(id) {
         cabFrameColor: '#2D3131',
         bodyColor: '#CD2632',
         note: '',
-        extraOptions: Array(extraOptionCategories.length).fill(''),
+        extraOptions: extraOptionCategories.map(() => []),
     };
 }
 
@@ -101,7 +105,46 @@ export default function registerMachineConfigurator(Alpine) {
         },
 
         addMachine() {
-            this.machines.push(createMachine(this.nextMachineId++));
+            const machine = createMachine(this.nextMachineId++);
+
+            this.machines.push(machine);
+            this.expandMachine(this.machines[this.machines.length - 1], true);
+        },
+
+        toggleMachine(machine) {
+            if (machine.expanded) {
+                machine.expanded = false;
+
+                return;
+            }
+
+            this.expandMachine(machine);
+        },
+
+        expandMachine(machine, alwaysScroll = false) {
+            this.machines.forEach(item => {
+                item.expanded = item.id === machine.id;
+            });
+
+            const accordionDuration = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+                ? 0
+                : 300;
+
+            window.setTimeout(() => {
+                const card = document.getElementById('machine-' + machine.id);
+
+                if (!card) {
+                    return;
+                }
+
+                const headerHeight = document.querySelector('header')?.offsetHeight ?? 0;
+                const cardTop = card.getBoundingClientRect().top;
+                const isOutOfView = cardTop < headerHeight || cardTop > window.innerHeight * 0.6;
+
+                if (alwaysScroll || isOutOfView) {
+                    card.scrollIntoView({ behavior: accordionDuration ? 'smooth' : 'auto', block: 'start' });
+                }
+            }, accordionDuration);
         },
 
         saveConfiguration(machine) {
@@ -190,7 +233,37 @@ export default function registerMachineConfigurator(Alpine) {
         },
 
         selectedOptions(machine) {
-            return machine.extraOptions.filter(option => option !== '');
+            return machine.extraOptions.flatMap((options, index) => options.map(option => ({
+                key: `${extraOptionCategories[index].name}:${option}`,
+                category: extraOptionCategories[index].name,
+                option,
+            })));
+        },
+
+        selectedAttachmentItems(machine) {
+            return this.selectedAttachments(machine).flatMap(category => machine.selected[category.id].map(option => ({
+                key: `${category.id}:${option}`,
+                category: category.name,
+                option,
+            })));
+        },
+
+        focusMachine(machine) {
+            this.expandMachine(machine, true);
+        },
+
+        extraOptionSummary(machine, index) {
+            const options = machine.extraOptions[index];
+
+            if (options.length === 0) {
+                return 'Selecteer opties';
+            }
+
+            return options.length === 1 ? options[0] : `${options.length} opties gekozen`;
+        },
+
+        chosenExtraCategoryCount(machine) {
+            return machine.extraOptions.filter(options => options.length > 0).length;
         },
 
         selectedAttachments(machine) {
